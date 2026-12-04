@@ -1,0 +1,5 @@
+[options]
+admin_passwd = CAMBIAR_ESTO
+addons_path = /mnt/extra-addons
+data_dir = /var/lib/odoo
+http_interface = 0.0.0.0
