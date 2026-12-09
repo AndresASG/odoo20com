@@ -29,6 +29,46 @@
         }
     }
 
+    .o_home_menu_welcome {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 .25rem 2rem;
+        padding: 1rem 3rem;
+        border-radius: $border-radius-lg;
+        background-color: rgba($o-white, .85);
+        box-shadow: 0 0 0 1px rgba($o-black, .06), 0 2px 6px rgba($o-black, .08);
+        text-align: center;
+        animation: o_home_menu_welcome_in .4s ease-out;
+
+        .o_home_menu_welcome_text {
+            display: flex;
+            flex-direction: column;
+            gap: .15rem;
+        }
+
+        .o_home_menu_welcome_title {
+            color: $o-brand-primary;
+            font-family: var(--HomeMenu-caption-font-family, inherit);
+            font-size: 1.75rem;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .o_home_menu_welcome_name {
+            color: $o-gray-700;
+            font-family: var(--HomeMenu-caption-font-family, inherit);
+            font-size: 1rem;
+        }
+
+        .o_home_menu_welcome_close {
+            position: absolute;
+            top: .75rem;
+            right: .75rem;
+        }
+    }
+
     .o_apps {
         display: flex;
         flex-wrap: wrap;
@@ -100,6 +140,17 @@
             opacity: .85;
             z-index: 1;
         }
+    }
+}
+
+@keyframes o_home_menu_welcome_in {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
     }
 }
 

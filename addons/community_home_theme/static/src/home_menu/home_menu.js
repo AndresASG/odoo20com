@@ -1,4 +1,5 @@
 import { Component, onMounted, onWillUnmount, proxy, signal, useListener } from "@odoo/owl";
+import { browser } from "@web/core/browser/browser";
 import { user } from "@web/core/user";
 import { useService } from "@web/core/utils/hooks";
 import { useSortable } from "@web/core/utils/sortable_owl";
@@ -19,6 +20,8 @@ const FONT_STACKS = {
 };
 const COLOR_RE = /^(#[0-9a-f]{3,8}|rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0|1|0?\.\d+)\s*)?\))$/i;
 const WEIGHTS = ["300", "400", "500", "600", "700"];
+// Once closed, the welcome banner stays hidden until the next login.
+const WELCOME_KEY = "community_home_theme.welcome_dismissed";
 
 /**
  * Full-screen home menu: a centered grid of app icons.
@@ -36,6 +39,7 @@ export class HomeMenu extends Component {
         this.state = proxy({
             apps: this.homeMenu.getApps(),
             focusedIndex: null,
+            showWelcome: !browser.sessionStorage.getItem(WELCOME_KEY),
         });
         this.isDragging = false;
 
@@ -110,6 +114,15 @@ export class HomeMenu extends Component {
             vars["--HomeMenu-caption-color"] = font.font_color;
         }
         return vars;
+    }
+
+    get userName() {
+        return user.name || "";
+    }
+
+    onCloseWelcome() {
+        this.state.showWelcome = false;
+        browser.sessionStorage.setItem(WELCOME_KEY, "1");
     }
 
     getIconClass(icon) {
