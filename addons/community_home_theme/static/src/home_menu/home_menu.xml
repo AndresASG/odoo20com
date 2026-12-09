@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="community_home_theme.HomeMenu">
+        <div class="o_home_menu" t-ref="this.root" tabindex="-1" t-att-style="this.backgroundStyle">
+            <div class="o_home_menu_scrollable">
+                <div class="o_home_menu_container">
+                    <div class="o_apps" role="listbox" t-ref="this.appsRoot">
+                        <a t-foreach="this.state.apps" t-as="app" t-key="app.id"
+                           class="o_app o_draggable"
+                           t-att-class="{ o_focused: app_index === this.state.focusedIndex }"
+                           t-att-href="app.href"
+                           t-att-data-menu-xmlid="app.xmlid"
+                           t-att-title="app.label"
+                           role="option"
+                           draggable="false"
+                           t-on-click="(ev) => this.onAppClick(ev, app)">
+                            <img t-if="app.webIconData"
+                                 class="o_app_icon"
+                                 t-att-src="app.webIconData"
+                                 alt=""
+                                 draggable="false"/>
+                            <span t-else=""
+                                  class="o_app_icon o_app_icon_font"
+                                  t-attf-style="background-color: {{ app.webIcon.backgroundColor }}; color: {{ app.webIcon.color }};">
+                                <i t-att-class="this.getIconClass(app.webIcon.icon)"
+                                   t-att-data-icon="this.getIconName(app.webIcon.icon)"/>
+                            </span>
+                            <span class="o_caption" t-out="app.label"/>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

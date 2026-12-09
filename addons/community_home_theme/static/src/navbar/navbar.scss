@@ -1,0 +1,94 @@
+// = Home button: current app icon + name; the icon turns into a back arrow
+// ============================================================================
+.o_main_navbar {
+    .o_home_toggle_wrapper {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+        padding-left: $o-horizontal-padding;
+        min-width: calc(#{$o-horizontal-padding} + 2rem);
+    }
+
+    .o_home_toggle {
+        --HomeToggle-size: calc(var(--o-navbar-height) - #{$o-navbar-padding-v * 2});
+
+        display: flex;
+        align-items: center;
+        height: var(--HomeToggle-size);
+        margin-right: map-get($spacers, 2);
+        color: $o-navbar-brand-color;
+        text-decoration: none;
+        white-space: nowrap;
+
+        .o_home_toggle_icon {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: var(--HomeToggle-size);
+            height: var(--HomeToggle-size);
+        }
+
+        .o_home_toggle_app_icon {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: opacity .15s ease, transform .15s ease;
+        }
+
+        .o_home_toggle_app_icon_font {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: $border-radius;
+            font-size: calc(var(--HomeToggle-size) * .6);
+        }
+
+        .o_home_toggle_chevron {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: $o-navbar-entry-color;
+            font-size: 1.5em;
+            opacity: 0;
+            transform: translateX(25%);
+            transition: opacity .15s ease, transform .15s ease;
+        }
+
+        .o_home_toggle_name {
+            margin-left: map-get($spacers, 2);
+            font-size: $o-navbar-brand-font-size;
+        }
+
+        // Hovering the icon OR the name shows the back arrow.
+        &:hover,
+        &:focus-visible {
+            color: $o-navbar-brand-color;
+
+            .o_home_toggle_app_icon {
+                opacity: 0;
+                transform: translateX(-25%);
+            }
+
+            .o_home_toggle_chevron {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        &.o_home_toggle_back {
+            justify-content: center;
+            width: var(--HomeToggle-size);
+            color: $o-navbar-entry-color;
+            font-size: 1.5em;
+            border-radius: $o-navbar-entry-border-radius;
+
+            &:hover {
+                background-color: $o-navbar-entry-bg--hover;
+            }
+        }
+    }
+}

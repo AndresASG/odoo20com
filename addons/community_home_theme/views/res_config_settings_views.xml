@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.community_home_theme</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='companies_setting_container']" position="after">
+                <block title="Home Screen" name="community_home_theme_settings">
+                    <setting string="Background Image"
+                             company_dependent="1"
+                             help="Image shown behind the app icons. Leave empty to use the default background.">
+                        <field name="home_background_image" widget="image" class="w-50 mt-2"/>
+                    </setting>
+                    <setting string="App Names"
+                             company_dependent="1"
+                             help="Font and color of the app names below the icons. Reload the page to see changes.">
+                        <div class="row mt-2">
+                            <label for="home_font_family" string="Font" class="col-4 o_light_label"/>
+                            <field name="home_font_family" class="col-8"/>
+                        </div>
+                        <div class="row mt-1">
+                            <label for="home_font_size" string="Size (px)" class="col-4 o_light_label"/>
+                            <field name="home_font_size" class="col-3"/>
+                        </div>
+                        <div class="row mt-1">
+                            <label for="home_font_weight" string="Weight" class="col-4 o_light_label"/>
+                            <field name="home_font_weight" class="col-8"/>
+                        </div>
+                        <div class="row mt-1 align-items-center">
+                            <label for="home_font_color" string="Color" class="col-4 o_light_label"/>
+                            <field name="home_font_color" widget="color" class="col-2"/>
+                        </div>
+                        <button name="action_reset_home_font"
+                                type="object"
+                                string="Reset to defaults"
+                                class="btn-link px-0 mt-2"/>
+                    </setting>
+                    <setting string="About this theme" help="Community Home Menu Theme by ERP2XL">
+                        <a href="https://erp2xl.com/modules/" target="_blank" rel="noopener">
+                            <i class="oi" data-icon="arrow_forward"/> More modules on erp2xl.com
+                        </a>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

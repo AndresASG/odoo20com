@@ -1,0 +1,15 @@
+// Light navbar: dark entries on a white bar.
+$o-navbar-background: $o-white;
+$o-navbar-entry-color: $o-gray-700;
+$o-navbar-entry-color--hover: $o-gray-900;
+$o-navbar-entry-bg--hover: rgba($o-black, .05);
+$o-navbar-brand-color: $o-gray-900;
+$o-navbar-badge-bg: $o-danger;
+$o-navbar-badge-color: $o-white;
+$o-navbar-badge-text-shadow: none;
+
+// Home screen
+$o-home-menu-container-width: 850px !default;
+$o-home-menu-icon-size: 70px !default;
+$o-home-menu-icon-padding: 10px !default;
+$o-home-menu-caption-color: $o-gray-900 !default;

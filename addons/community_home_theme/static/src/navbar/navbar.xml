@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- App icon + app name form a single "back to home" button. -->
+    <t t-name="community_home_theme.NavBar.AppsMenu"
+       t-inherit="web.NavBar.AppsMenu"
+       t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_navbar_apps_menu')]" position="replace">
+            <div t-if="!this.isScopedApp" class="o_navbar_apps_menu o_home_toggle_wrapper">
+                <t t-if="this.homeMenu.state.isOpen">
+                    <a t-if="this.homeMenu.hasAction"
+                       href="#"
+                       class="o_home_toggle o_home_toggle_back"
+                       title="Back to the app"
+                       data-hotkey="h"
+                       data-available-offline=""
+                       t-on-click.prevent="() => this.onHomeToggleClick()">
+                        <i class="oi" data-icon="chevron_right"/>
+                    </a>
+                </t>
+                <a t-else=""
+                   href="/odoo"
+                   class="o_home_toggle"
+                   title="Home Menu"
+                   data-hotkey="h"
+                   data-available-offline=""
+                   t-on-click.prevent="() => this.onHomeToggleClick()">
+                    <span class="o_home_toggle_icon">
+                        <t t-set="appIcon" t-value="this.currentAppIcon"/>
+                        <img t-if="appIcon and appIcon.src"
+                             class="o_home_toggle_app_icon"
+                             t-att-src="appIcon.src"
+                             alt=""
+                             draggable="false"/>
+                        <span t-elif="appIcon"
+                              class="o_home_toggle_app_icon o_home_toggle_app_icon_font"
+                              t-attf-style="background-color: {{ appIcon.background }}; color: {{ appIcon.color }};">
+                            <i t-att-class="appIcon.iconClass" t-att-data-icon="appIcon.iconName"/>
+                        </span>
+                        <i t-else="" class="oi o_home_toggle_app_icon o_home_toggle_app_icon_font" data-icon="apps"/>
+                        <i class="oi o_home_toggle_chevron" data-icon="chevron_left"/>
+                    </span>
+                    <span t-if="this.currentApp and !this.ui.isSmall"
+                          class="o_home_toggle_name"
+                          t-out="this.currentApp.name"/>
+                </a>
+            </div>
+        </xpath>
+    </t>
+
+    <!-- The app name is part of the home button above: hide the separate brand. -->
+    <t t-name="community_home_theme.NavBar"
+       t-inherit="web.NavBar"
+       t-inherit-mode="extension">
+        <xpath expr="//DropdownItem[contains(@class, 'o_menu_brand')]" position="attributes">
+            <attribute name="t-if">!this.ui.isSmall and this.currentApp and this.isScopedApp</attribute>
+        </xpath>
+    </t>
+
+</templates>

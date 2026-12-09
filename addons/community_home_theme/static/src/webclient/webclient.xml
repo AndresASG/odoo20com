@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="community_home_theme.WebClient"
+       t-inherit="web.WebClient"
+       t-inherit-mode="extension">
+        <xpath expr="//ActionContainer" position="after">
+            <HomeMenu t-if="this.homeMenu.state.isOpen and !this.state.fullscreen"/>
+        </xpath>
+    </t>
+
+</templates>

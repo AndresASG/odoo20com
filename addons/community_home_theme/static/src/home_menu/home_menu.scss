@@ -1,0 +1,145 @@
+// = Home menu: full-screen grid of app icons
+// ============================================================================
+.o_home_menu {
+    position: fixed;
+    inset: 0;
+    z-index: $zindex-dropdown - 2;
+    display: flex;
+    flex-direction: column;
+    padding-top: var(--o-navbar-height, 46px);
+    background-color: $o-gray-100;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    outline: none;
+
+    .o_home_menu_scrollable {
+        flex: 1 1 auto;
+        overflow-y: auto;
+    }
+
+    .o_home_menu_container {
+        width: 100%;
+        max-width: $o-home-menu-container-width;
+        margin: 0 auto;
+        padding: 1.5rem .5rem 3rem;
+
+        @include media-breakpoint-up(md) {
+            padding-top: 3rem;
+        }
+    }
+
+    .o_apps {
+        display: flex;
+        flex-wrap: wrap;
+        user-select: none;
+    }
+
+    .o_app {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: percentage(1/3);
+        padding: .5rem .25rem 1.4rem;
+        border-radius: $border-radius-lg;
+        text-decoration: none;
+        outline: none;
+        -webkit-tap-highlight-color: transparent;
+
+        @include media-breakpoint-up(sm) {
+            width: percentage(1/4);
+        }
+        @include media-breakpoint-up(md) {
+            width: percentage(1/6);
+        }
+
+        .o_app_icon {
+            display: block;
+            width: $o-home-menu-icon-size;
+            height: $o-home-menu-icon-size;
+            padding: $o-home-menu-icon-padding;
+            object-fit: contain;
+            border-radius: $border-radius-lg;
+            background-color: $o-white;
+            box-shadow: 0 0 0 1px rgba($o-black, .06), 0 2px 4px rgba($o-black, .08);
+            transform-origin: center bottom;
+            transition: transform .12s ease-out, box-shadow .12s ease-out;
+        }
+
+        .o_app_icon_font {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: $o-home-menu-icon-size * .45;
+        }
+
+        .o_caption {
+            max-width: 100%;
+            margin-top: .6rem;
+            overflow: hidden;
+            color: var(--HomeMenu-caption-color, #{$o-home-menu-caption-color});
+            font-family: var(--HomeMenu-caption-font-family, inherit);
+            font-size: var(--HomeMenu-caption-font-size, 15px);
+            font-weight: var(--HomeMenu-caption-font-weight, 400);
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+
+        &:hover .o_app_icon,
+        &.o_focused .o_app_icon {
+            box-shadow: 0 0 0 1px rgba($o-black, .08), 0 6px 10px rgba($o-black, .12);
+            transform: translateY(-2px);
+        }
+
+        &.o_focused .o_app_icon {
+            outline: 2px solid rgba($o-brand-primary, .6);
+            outline-offset: 2px;
+        }
+
+        &.o_dragged {
+            opacity: .85;
+            z-index: 1;
+        }
+    }
+}
+
+// = Navbar while the home menu is open: transparent, systray only
+// ============================================================================
+body.o_home_menu_open {
+    .o_navbar {
+        position: relative;
+        z-index: $zindex-dropdown - 1;
+    }
+
+    .o_main_navbar {
+        // Systray and back arrow follow the app name color, so they stay
+        // readable on dark backgrounds too.
+        --NavBar-entry-backgroundColor: transparent;
+        --NavBar-entry-color: var(--HomeMenu-caption-color, #{$o-navbar-entry-color});
+        --NavBar-entry-color--hover: var(--HomeMenu-caption-color, #{$o-navbar-entry-color--hover});
+        --NavBar-brand-color: var(--HomeMenu-caption-color, #{$o-navbar-brand-color});
+
+        background: transparent;
+        border-bottom-color: transparent;
+        color: var(--HomeMenu-caption-color, #{$o-navbar-entry-color});
+
+        .o_home_toggle.o_home_toggle_back {
+            color: var(--HomeMenu-caption-color, #{$o-navbar-entry-color});
+
+            &:hover {
+                background-color: rgba(127, 127, 127, .18);
+            }
+        }
+
+        .o_menu_systray .dropdown-toggle:hover,
+        .o_menu_systray .o_nav_entry:hover {
+            --NavBar-entry-backgroundColor--hover: rgba(127, 127, 127, .18);
+        }
+    }
+
+    .o_main_navbar .o_menu_brand,
+    .o_main_navbar .o_menu_sections,
+    .o_main_navbar .o_navbar_breadcrumbs {
+        display: none !important;
+    }
+}
