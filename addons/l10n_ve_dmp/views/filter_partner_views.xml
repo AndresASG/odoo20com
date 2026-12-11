@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Partner filtered by its customer / vendor classification (ve.filter.partner.mixin) -->
+    <record id="view_order_form_filter_partner" model="ir.ui.view">
+        <field name="name">sale.order.form.filter.partner</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='partner_details']/field[@name='partner_id']" position="before">
+                <field name="partner_id_domain" invisible="1"/>
+            </xpath>
+            <xpath expr="//group[@name='partner_details']/field[@name='partner_id']" position="attributes">
+                <attribute name="domain">partner_id_domain</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="purchase_order_form_filter_partner" model="ir.ui.view">
+        <field name="name">purchase.order.form.filter.partner</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id'][@widget='res_partner_many2one']" position="before">
+                <field name="partner_id_domain" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='partner_id'][@widget='res_partner_many2one']" position="attributes">
+                <attribute name="domain">partner_id_domain</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_move_form_filter_partner" model="ir.ui.view">
+        <field name="name">account.move.form.filter.partner</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@id='header_left_group']//field[@name='partner_id']" position="before">
+                <field name="partner_id_domain" invisible="1"/>
+            </xpath>
+            <xpath expr="//group[@id='header_left_group']//field[@name='partner_id']" position="attributes">
+                <attribute name="domain">partner_id_domain</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

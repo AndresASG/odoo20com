@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="extra_company_venezuela_setting" model="ir.ui.view">
+            <field name="name">Localizacion Vnzl setting</field>
+            <field name="model">res.config.settings</field>
+            <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+            <field name="arch" type="xml">
+                <!-- Outside the <t groups="account.group_account_user"> wrapping 'default_accounts',
+                     so Community billing administrators can see it too. The settings are on the company form,
+                     one set per company (views/res_company_views.xml). Only for the companies with the
+                     Venezuelan package (models/l10n_ve_dmp_scope.py) -->
+                <xpath expr="//block[@id='account_digitalization']" position="after">
+                    <block title="Venezuelan Withholdings" id="venezuela_withholdings" groups="l10n_ve_dmp.group_l10n_ve_dmp_company">
+                        <setting id="l10n_ve_company_settings" string="Venezuelan Localization"
+                            help="Each company sets its withholdings (IVA, ISLR and municipal), their journals and accounts, and its legal representative in its own form.">
+                            <button name="action_open_l10n_ve_company" type="object" string="Company settings"
+                                class="btn-link" icon="east"/>
+                        </setting>
+                    </block>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Sales journals: control number of the customer documents taken from a sequence when they are posted.
+         Only for the companies with the Venezuelan package (models/l10n_ve_dmp_scope.py) -->
+    <record id="view_account_journal_form_control_number" model="ir.ui.view">
+        <field name="name">account.journal.form.control.number</field>
+        <field name="model">account.journal</field>
+        <field name="inherit_id" ref="account.view_account_journal_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='refund_sequence']" position="after">
+                <field name="control_number_auto" invisible="type != 'sale'" groups="l10n_ve_dmp.group_l10n_ve_dmp_company"/>
+                <field name="control_number_sequence_id" invisible="type != 'sale' or not control_number_auto"
+                    groups="l10n_ve_dmp.group_l10n_ve_dmp_company,base.group_no_one" options="{'no_create': True}"/>
+                <field name="control_number_next" invisible="type != 'sale' or not control_number_sequence_id"
+                    readonly="not control_number_auto" groups="l10n_ve_dmp.group_l10n_ve_dmp_company"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

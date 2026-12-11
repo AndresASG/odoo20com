@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- groups="l10n_ve_dmp.group_l10n_ve_dmp_company": only for the companies with the Venezuelan package
+             (models/l10n_ve_dmp_scope.py). The country, an identification (the RIF or the identity card) and, for a
+             company, the state are required, and the RIF gets its placeholder, by res.partner._get_view for those
+             companies only. -->
+        <record id="extra_partner_venezuela" model="ir.ui.view">
+            <field name="name">Localizacion Vnzl Partner </field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+
+                <!-- Venezuelan fiscal classification, before the address type label -->
+                <xpath expr="//span[@name='address_name']" position="before">
+                    <!-- Computed from the RIF (res.partner._compute_is_company) -->
+                    <field name="is_company" invisible="1"/>
+                    <!-- One condition, chosen by the user: PNRE/PNNR for a natural person, PJDO/PJND for a legal
+                         entity (res.partner._check_islr_person_type) -->
+                    <field name="islr_person_type" required="not parent_id"
+                        groups="l10n_ve_dmp.group_l10n_ve_dmp_company"/>
+                    <field name="contribuyente_seniat" groups="l10n_ve_dmp.group_l10n_ve_dmp_company"/>
+                    <field name="filter_partner" widget="radio" options="{'horizontal': true}"
+                        groups="l10n_ve_dmp.group_l10n_ve_dmp_company"/>
+                </xpath>
+
+                <xpath expr="//field[@name='zip']" position="after">
+                    <field name="municipality_id"  force_save="1" domain="[('state_id', '=', state_id)]"  placeholder="Municipio"
+                        groups="l10n_ve_dmp.group_l10n_ve_dmp_company"/>
+                    <field name="parish_id"  force_save="1" domain="[('municipality_id', '=', municipality_id)]" placeholder="Parroquia"
+                        groups="l10n_ve_dmp.group_l10n_ve_dmp_company"/>
+                </xpath>
+
+                <xpath expr="//page[@name='internal_notes']" position="after">
+                   <page string="Retenciones" name="l10n_ve_retentions" groups="l10n_ve_dmp.group_l10n_ve_dmp_company">
+                        <div class="text-muted mb-2">Withholding data of this contact for the company in use: each company sets its own.</div>
+                        <group>
+                            <group string="Retención IVA">
+                                <field name="wh_iva_agent"/>
+                                <field name="wh_iva_rate" widget="radio" options="{'horizontal': true}"
+                                    required="wh_iva_agent"/>
+                                <field name="iva_sale_account_id" options="{'no_create': True}"/>
+                                <field name="iva_purchase_account_id" options="{'no_create': True}"/>
+                            </group>
+                            <group string="Retención ISLR">
+                                <field name="islr_withholding_agent"/>
+                                <field name="islr_sale_account_id" options="{'no_create': True}"/>
+                                <field name="islr_purchase_account_id" options="{'no_create': True}"/>
+                                <field name="islr_fiscalyear_start_month" invisible="islr_person_type != 'pjnd'"/>
+                            </group>
+                        </group>
+                       <group>
+                           <group string="Retención Municipal">
+                               <field name="agente_retencion_mun"/>
+                               <field name="muni_account"/>
+                               <field name="licencia_municipal"/>
+                               <field name="municipal_rate_id" options="{'no_create_edit': True, 'no_open': True}" widget="many2many_tags"/>
+                                <label for="porc_reten_muni"/>
+                               <div class="oe_inline">
+                                        <field name="porc_reten_muni" class="oe_inline"/>
+                                        %.
+                                </div>
+                           </group>
+                       </group>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

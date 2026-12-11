@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Only for the companies with the Venezuelan package (models/l10n_ve_dmp_scope.py) -->
+    <record id="product_template_form_view_islr" model="ir.ui.view">
+        <field name="name">product.template.form.islr</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="account.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='supplier_taxes_id']" position="after">
+                <field name="islr_concept_id" options="{'no_create': True}" groups="l10n_ve_dmp.group_l10n_ve_dmp_company"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

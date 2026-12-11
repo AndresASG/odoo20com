@@ -1,0 +1,36 @@
+id,name,model_id,group_id/id,operation,domain
+access_res_country_state_municipality,access_res_country_state_municipality,res.country.state.municipality,base.group_user,r,
+access_res_country_state_municipality_system,access_res_country_state_municipality_system,res.country.state.municipality,base.group_system,crud,
+access_res_country_state_municipality_parish,access_res_country_state_municipality_parish,res.country.state.municipality.parish,base.group_user,r,
+access_res_country_state_municipality_parish_system,access_res_country_state_municipality_parish_system,res.country.state.municipality.parish,base.group_system,crud,
+access_account_wh_municipal_rates,access_account_wh_municipal_rates,account.wh.municipal.rates,account.group_account_invoice,r,
+access_account_wh_municipal_rates_manager,access_account_wh_municipal_rates_manager,account.wh.municipal.rates,account.group_account_manager,crud,
+account_wh_municipal_rates_company_rule,Municipal concepts: multi-company,account.wh.municipal.rates,,crud,"[('company_id', 'in', company_ids)]"
+access_account_retention,access_account_retention,account.retention,account.group_account_invoice,cru,
+access_account_retention_manager,access_account_retention_manager,account.retention,account.group_account_manager,crud,
+access_account_retention_readonly,access_account_retention_readonly,account.retention,account.group_account_readonly,r,
+account_retention_company_rule,Withholding receipts: multi-company,account.retention,,crud,"[('company_id', 'in', company_ids)]"
+access_account_retention_line,access_account_retention_line,account.retention.line,account.group_account_invoice,crud,
+access_account_retention_line_readonly,access_account_retention_line_readonly,account.retention.line,account.group_account_readonly,r,
+account_retention_line_company_rule,Withholding receipt lines: multi-company,account.retention.line,,crud,"[('company_id', 'in', company_ids)]"
+access_account_retention_generate_wizard,access_account_retention_generate_wizard,account.retention.generate.wizard,account.group_account_invoice,crud,
+access_account_retention_cancel_wizard,access_account_retention_cancel_wizard,account.retention.cancel.wizard,account.group_account_invoice,crud,
+access_account_wh_islr_concept,access_account_wh_islr_concept,account.wh.islr.concept,account.group_account_invoice,r,
+access_account_wh_islr_concept_manager,access_account_wh_islr_concept_manager,account.wh.islr.concept,account.group_account_manager,crud,
+access_account_wh_islr_rates,access_account_wh_islr_rates,account.wh.islr.rates,account.group_account_invoice,r,
+access_account_wh_islr_rates_manager,access_account_wh_islr_rates_manager,account.wh.islr.rates,account.group_account_manager,crud,
+access_account_wh_islr_bracket,access_account_wh_islr_bracket,account.wh.islr.bracket,account.group_account_invoice,r,
+access_account_wh_islr_bracket_manager,access_account_wh_islr_bracket_manager,account.wh.islr.bracket,account.group_account_manager,crud,
+access_account_wh_ut,access_account_wh_ut,account.wh.ut,account.group_account_invoice,r,
+access_account_wh_ut_manager,access_account_wh_ut_manager,account.wh.ut,account.group_account_manager,crud,
+access_account_ve_book,access_account_ve_book,account.ve.book,account.group_account_invoice,crud,
+account_ve_book_company_rule,Purchase and sales books: multi-company,account.ve.book,,crud,"[('company_id', 'in', company_ids)]"
+access_account_ve_seniat_file,access_account_ve_seniat_file,account.ve.seniat.file,account.group_account_invoice,crud,
+access_account_ve_book_line,access_account_ve_book_line,account.ve.book.line,account.group_account_invoice,crud,
+account_ve_book_line_company_rule,Book lines: multi-company,account.ve.book.line,,crud,"[('book_id.company_id', 'in', company_ids)]"
+access_account_ve_book_retention,access_account_ve_book_retention,account.ve.book.retention,account.group_account_invoice,crud,
+account_ve_book_retention_company_rule,Book withholdings: multi-company,account.ve.book.retention,,crud,"[('book_id.company_id', 'in', company_ids)]"
+access_account_ve_book_summary,access_account_ve_book_summary,account.ve.book.summary,account.group_account_invoice,crud,
+account_ve_book_summary_company_rule,Book summary: multi-company,account.ve.book.summary,,crud,"[('book_id.company_id', 'in', company_ids)]"
+access_account_wh_islr_employee,access_account_wh_islr_employee,account.wh.islr.employee,account.group_account_invoice,crud,
+account_wh_islr_employee_company_rule,ISLR withholdings of employees: multi-company,account.wh.islr.employee,,crud,"[('company_id', 'in', company_ids)]"

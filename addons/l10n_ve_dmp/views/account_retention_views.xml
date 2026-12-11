@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_account_retention_list" model="ir.ui.view">
+        <field name="name">account.retention.list</field>
+        <field name="model">account.retention</field>
+        <field name="arch" type="xml">
+            <!-- Receipts are generated from invoices, never created by hand -->
+            <list create="0">
+                <field name="display_name" string="Number"/>
+                <field name="date_emision"/>
+                <field name="partner_id"/>
+                <field name="type_retention"/>
+                <field name="type"/>
+                <field name="total_retention_amount" sum="Total"/>
+                <field name="state" widget="badge" decoration-warning="state == 'draft'"
+                    decoration-success="state == 'emitted'" decoration-danger="state == 'cancel'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_account_retention_form" model="ir.ui.view">
+        <field name="name">account.retention.form</field>
+        <field name="model">account.retention</field>
+        <field name="arch" type="xml">
+            <form string="Withholding Receipt" create="0">
+                <header>
+                    <button name="action_emit" string="Emit" type="object" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="%(action_report_account_retention)d" string="Print" type="action" invisible="state != 'emitted'"/>
+                    <button name="action_send_email" string="Send by Email" type="object"
+                        invisible="state != 'emitted' or retention_scope != 'supplier'"/>
+                    <button name="action_recompute_tarifa_2" string="Recalculate Tarifa N° 2" type="object"
+                        invisible="state != 'draft' or type_retention != 'islr'"/>
+                    <!-- A cancelled receipt is final: a new one is generated from the invoice -->
+                    <button name="action_cancel" string="Cancel" type="object" invisible="state not in ('draft', 'emitted')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,emitted,cancel"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <!-- Receipts issued to vendors take their legal number when emitted: drafts show the next one -->
+                        <div invisible="retention_scope == 'customer'">
+                            <label for="name"/>
+                            <h1>
+                                <field name="name" invisible="not name"/>
+                                <field name="name_placeholder" class="text-muted" invisible="name"/>
+                            </h1>
+                        </div>
+                        <!-- Receipts issued by customers carry the customer's own number, entered by hand -->
+                        <div invisible="retention_scope != 'customer'">
+                            <label for="code" string="Customer Receipt Number"/>
+                            <h1><field name="code" readonly="state != 'draft'" placeholder="e.g. 20261000000001"/></h1>
+                        </div>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="company_id" readonly="1" invisible="1"/>
+                            <field name="retention_scope" invisible="1"/>
+                            <field name="partner_id" readonly="state != 'draft'"/>
+                            <field name="type_retention" readonly="1"/>
+                            <field name="type" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="date_emision" readonly="state != 'draft'" invisible="retention_scope == 'customer'"/>
+                            <field name="date_emision" string="Customer Receipt Date" readonly="state != 'draft'"
+                                invisible="retention_scope != 'customer'"/>
+                            <field name="date_reception" invisible="retention_scope != 'customer'"
+                                readonly="state != 'draft' and type_retention == 'iva'"/>
+                            <field name="date_accounting" force_save="1"
+                                readonly="state != 'draft' or (type_retention == 'iva' and retention_scope == 'customer')"/>
+                            <field name="date_delivery" invisible="retention_scope != 'supplier' or state != 'emitted'"/>
+                            <field name="currency_id" readonly="1"/>
+                            <field name="journal_id" readonly="state != 'draft'"/>
+                            <field name="move_id" readonly="1" invisible="not move_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Withholding Lines">
+                            <field name="retention_line_ids" readonly="state != 'draft'">
+                                <list editable="bottom" create="0">
+                                    <field name="sequence" column_invisible="True"/>
+                                    <field name="invoice_id" column_invisible="True"/>
+                                    <field name="note"/>
+                                    <field name="tax_id" readonly="1"
+                                        column_invisible="parent.type_retention != 'iva'"/>
+                                    <field name="base_amount"/>
+                                    <field name="iva_amount"
+                                        column_invisible="parent.type_retention != 'iva'"/>
+                                    <field name="municipal_concept_id" options="{'no_create': True}"
+                                        domain="[('company_id', '=', parent.company_id)]"
+                                        column_invisible="parent.type_retention != 'municipal'"/>
+                                    <field name="base_percent"
+                                        column_invisible="parent.type_retention != 'islr'"/>
+                                    <field name="retention_rate"/>
+                                    <field name="subtract_amount"
+                                        column_invisible="parent.type_retention != 'islr'"/>
+                                    <field name="retention_amount" readonly="1"/>
+                                    <field name="t2_bracket_id" optional="hide"
+                                        column_invisible="parent.type_retention != 'islr'"/>
+                                    <field name="t2_accumulated_base" optional="hide"
+                                        column_invisible="parent.type_retention != 'islr'"/>
+                                    <field name="t2_withheld_before" optional="hide"
+                                        column_invisible="parent.type_retention != 'islr'"/>
+                                    <field name="t2_manual" optional="hide"
+                                        column_invisible="parent.type_retention != 'islr'"/>
+                                    <field name="company_currency_id" column_invisible="True"/>
+                                    <field name="retention_amount_company" readonly="1" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                        <!-- Set when the receipt is generated: its lines come from these invoices -->
+                        <page string="Invoices">
+                            <field name="invoices_ids" widget="many2many" readonly="1">
+                                <list create="0">
+                                    <field name="name"/>
+                                    <field name="invoice_date"/>
+                                    <field name="amount_total"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes">
+                            <field name="note" placeholder="Internal notes..."/>
+                            <field name="cancellation_reason" invisible="state != 'cancel'"/>
+                        </page>
+                    </notebook>
+                    <group class="oe_subtotal_footer oe_right">
+                        <field name="total_invoice_amount" readonly="1"/>
+                        <field name="total_iva_amount" readonly="1" invisible="type_retention != 'iva'"/>
+                        <field name="total_retention_amount" readonly="1" class="oe_subtotal_footer_separator"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_account_retention_search" model="ir.ui.view">
+        <field name="name">account.retention.search</field>
+        <field name="model">account.retention</field>
+        <field name="arch" type="xml">
+            <search string="Withholding Receipts">
+                <field name="name" string="Number"/>
+                <field name="code" string="Control Code"/>
+                <field name="partner_id"/>
+                <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Emitted" name="emitted" domain="[('state', '=', 'emitted')]"/>
+                <filter string="Cancelled" name="cancel" domain="[('state', '=', 'cancel')]"/>
+                <separator/>
+                <filter string="IVA" name="iva" domain="[('type_retention', '=', 'iva')]"/>
+                <filter string="ISLR" name="islr" domain="[('type_retention', '=', 'islr')]"/>
+                <filter string="Municipal" name="municipal" domain="[('type_retention', '=', 'municipal')]"/>
+                <group>
+                    <filter string="Status" name="group_by_state" context="{'group_by': 'state'}"/>
+                    <filter string="Withholding Type" name="group_by_type_retention" context="{'group_by': 'type_retention'}"/>
+                    <filter string="Partner" name="group_by_partner" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- The customer and vendor menus fix the type in their domain: the filters only pick the status -->
+    <record id="view_account_retention_search_scoped" model="ir.ui.view">
+        <field name="name">account.retention.search.scoped</field>
+        <field name="model">account.retention</field>
+        <field name="arch" type="xml">
+            <search string="Withholding Receipts">
+                <field name="name" string="Number"/>
+                <field name="code" string="Control Code"/>
+                <field name="partner_id"/>
+                <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Emitted" name="emitted" domain="[('state', '=', 'emitted')]"/>
+                <filter string="Cancelled" name="cancel" domain="[('state', '=', 'cancel')]"/>
+                <group>
+                    <filter string="Status" name="group_by_state" context="{'group_by': 'state'}"/>
+                    <filter string="Partner" name="group_by_partner" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_account_retention" model="ir.actions.act_window">
+        <field name="name">Withholding Receipts</field>
+        <field name="res_model">account.retention</field>
+        <field name="search_view_id" ref="view_account_retention_search"/>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Several draft receipts emitted at once from the list -->
+    <record id="action_server_account_retention_emit" model="ir.actions.server">
+        <field name="name">Emit</field>
+        <field name="model_id" ref="model_account_retention"/>
+        <field name="binding_model_id" ref="model_account_retention"/>
+        <field name="binding_view_types">list</field>
+        <field name="group_ids" eval="[(4, ref('account.group_account_invoice'))]"/>
+        <field name="state">code</field>
+        <field name="code">records.filtered(lambda retention: retention.state == 'draft').action_emit()</field>
+    </record>
+
+    <menuitem id="menu_account_retention_root" name="Withholdings" parent="account.menu_finance_entries" sequence="80"
+        groups="account.group_account_invoice"/>
+    <menuitem id="menu_account_retention" name="Withholding Receipts" parent="menu_account_retention_root"
+        action="action_account_retention" sequence="10"/>
+
+    <!-- One action per scope and type: the domain keeps each menu to its own receipts -->
+    <record id="action_account_retention_customer_iva" model="ir.actions.act_window">
+        <field name="name">Customer IVA Withholdings</field>
+        <field name="search_view_id" ref="view_account_retention_search_scoped"/>
+        <field name="res_model">account.retention</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('retention_scope', '=', 'customer'), ('type_retention', '=', 'iva')]</field>
+    </record>
+    <record id="action_account_retention_customer_islr" model="ir.actions.act_window">
+        <field name="name">Customer ISLR Withholdings</field>
+        <field name="search_view_id" ref="view_account_retention_search_scoped"/>
+        <field name="res_model">account.retention</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('retention_scope', '=', 'customer'), ('type_retention', '=', 'islr')]</field>
+    </record>
+    <record id="action_account_retention_customer_municipal" model="ir.actions.act_window">
+        <field name="name">Customer Municipal Withholdings</field>
+        <field name="search_view_id" ref="view_account_retention_search_scoped"/>
+        <field name="res_model">account.retention</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('retention_scope', '=', 'customer'), ('type_retention', '=', 'municipal')]</field>
+    </record>
+    <record id="action_account_retention_supplier_iva" model="ir.actions.act_window">
+        <field name="name">Vendor IVA Withholdings</field>
+        <field name="search_view_id" ref="view_account_retention_search_scoped"/>
+        <field name="res_model">account.retention</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('retention_scope', '=', 'supplier'), ('type_retention', '=', 'iva')]</field>
+    </record>
+    <record id="action_account_retention_supplier_islr" model="ir.actions.act_window">
+        <field name="name">Vendor ISLR Withholdings</field>
+        <field name="search_view_id" ref="view_account_retention_search_scoped"/>
+        <field name="res_model">account.retention</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('retention_scope', '=', 'supplier'), ('type_retention', '=', 'islr')]</field>
+    </record>
+    <record id="action_account_retention_supplier_municipal" model="ir.actions.act_window">
+        <field name="name">Vendor Municipal Withholdings</field>
+        <field name="search_view_id" ref="view_account_retention_search_scoped"/>
+        <field name="res_model">account.retention</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('retention_scope', '=', 'supplier'), ('type_retention', '=', 'municipal')]</field>
+    </record>
+
+    <menuitem id="menu_account_retention_customer" name="Withholdings" parent="account.menu_finance_receivables"
+        sequence="20" groups="account.group_account_invoice">
+        <menuitem id="menu_account_retention_customer_iva" name="IVA Withholdings"
+            action="action_account_retention_customer_iva" sequence="10"/>
+        <menuitem id="menu_account_retention_customer_islr" name="ISLR Withholdings"
+            action="action_account_retention_customer_islr" sequence="20"/>
+        <menuitem id="menu_account_retention_customer_municipal" name="Municipal Withholdings"
+            action="action_account_retention_customer_municipal" sequence="30"/>
+        <menuitem id="menu_invoices_retention_pending_customer" name="Invoices to Register"
+            action="action_invoices_retention_pending_customer" sequence="5"/>
+    </menuitem>
+    <menuitem id="menu_account_retention_supplier" name="Withholdings" parent="account.menu_finance_payables"
+        sequence="20" groups="account.group_account_invoice">
+        <menuitem id="menu_account_retention_supplier_iva" name="IVA Withholdings"
+            action="action_account_retention_supplier_iva" sequence="10"/>
+        <menuitem id="menu_account_retention_supplier_islr" name="ISLR Withholdings"
+            action="action_account_retention_supplier_islr" sequence="20"/>
+        <menuitem id="menu_account_retention_supplier_municipal" name="Municipal Withholdings"
+            action="action_account_retention_supplier_municipal" sequence="30"/>
+        <menuitem id="menu_invoices_retention_pending_supplier" name="Bills to Withhold"
+            action="action_invoices_retention_pending_supplier" sequence="5"/>
+    </menuitem>
+</odoo>

@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+    <!-- groups="l10n_ve_dmp.group_l10n_ve_dmp_company": only for the companies with the Venezuelan package
+         (models/l10n_ve_dmp_scope.py) -->
+    <data>
+        <record id="extra_account_tax_venezuela" model="ir.ui.view">
+            <field name="name">Localizacion Vnzl tax</field>
+            <field name="model">account.tax</field>
+            <field name="inherit_id" ref="account.view_tax_form"/>
+            <field name="arch" type="xml">
+                <!-- The IVA classification of a tax is the one of its tax group (Advanced Options) -->
+                <xpath expr="//field[@name='type_tax_use']" position="after">
+                    <field name="l10n_ve_tax_type" groups="l10n_ve_dmp.group_l10n_ve_dmp_company"
+                           invisible="country_code != 'VE' or amount_type == 'group'"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_tax_group_form_venezuela" model="ir.ui.view">
+            <field name="name">account.tax.group.form.venezuela</field>
+            <field name="model">account.tax.group</field>
+            <field name="inherit_id" ref="account.view_tax_group_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='country_id']" position="after">
+                    <field name="country_code" invisible="1" groups="l10n_ve_dmp.group_l10n_ve_dmp_company"/>
+                    <field name="l10n_ve_tax_type" invisible="country_code != 'VE'" groups="l10n_ve_dmp.group_l10n_ve_dmp_company"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_tax_group_tree_venezuela" model="ir.ui.view">
+            <field name="name">account.tax.group.list.venezuela</field>
+            <field name="model">account.tax.group</field>
+            <field name="inherit_id" ref="account.view_tax_group_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='country_id']" position="after">
+                    <field name="l10n_ve_tax_type" optional="show" invisible="country_code != 'VE'"
+                        groups="l10n_ve_dmp.group_l10n_ve_dmp_company"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="account_tax_group_view_search_venezuela" model="ir.ui.view">
+            <field name="name">account.tax.group.search.venezuela</field>
+            <field name="model">account.tax.group</field>
+            <field name="inherit_id" ref="account.account_tax_group_view_search"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='country_id']" position="after">
+                    <field name="l10n_ve_tax_type" groups="l10n_ve_dmp.group_l10n_ve_dmp_company"/>
+                </xpath>
+                <xpath expr="//filter[@name='group_by_country']" position="after">
+                    <filter string="Fiscal Classification" name="group_by_l10n_ve_tax_type" domain="[]"
+                            context="{'group_by': 'l10n_ve_tax_type'}" groups="l10n_ve_dmp.group_l10n_ve_dmp_company"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

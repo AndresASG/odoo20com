@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The withholding data of the contacts is per company (res.partner, COMPANY_WITHHOLDING_FIELDS): in a company
+         that has not set it, a contact is an ISLR withholding agent, as when it is created -->
+    <data noupdate="1">
+        <function model="ir.default" name="set" eval="('res.partner', 'islr_withholding_agent', True)"/>
+    </data>
+</odoo>

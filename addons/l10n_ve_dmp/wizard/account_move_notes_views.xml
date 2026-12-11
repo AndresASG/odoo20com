@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vendor credit and debit notes: the vendor's number becomes the reference of the note. Only for the companies
+         with the Venezuelan package (models/l10n_ve_dmp_scope.py) -->
+    <record id="view_account_move_reversal_ve" model="ir.ui.view">
+        <field name="name">account.move.reversal.form.ve</field>
+        <field name="model">account.move.reversal</field>
+        <field name="inherit_id" ref="account.view_account_move_reversal"/>
+        <field name="arch" type="xml">
+            <field name="reason" position="after">
+                <field name="l10n_ve_is_purchase" invisible="1" groups="l10n_ve_dmp.group_l10n_ve_dmp_company"/>
+                <field name="l10n_ve_partner_document_number" invisible="not l10n_ve_is_purchase"
+                    groups="l10n_ve_dmp.group_l10n_ve_dmp_company"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_account_debit_note_ve" model="ir.ui.view">
+        <field name="name">account.debit.note.form.ve</field>
+        <field name="model">account.debit.note</field>
+        <field name="inherit_id" ref="account_debit_note.view_account_debit_note"/>
+        <field name="arch" type="xml">
+            <field name="journal_id" position="after">
+                <field name="l10n_ve_is_purchase" invisible="1" groups="l10n_ve_dmp.group_l10n_ve_dmp_company"/>
+                <field name="l10n_ve_partner_document_number" invisible="not l10n_ve_is_purchase"
+                    groups="l10n_ve_dmp.group_l10n_ve_dmp_company"/>
+            </field>
+        </field>
+    </record>
+</odoo>

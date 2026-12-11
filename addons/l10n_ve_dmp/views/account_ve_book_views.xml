@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_account_ve_book_list" model="ir.ui.view">
+        <field name="name">account.ve.book.list</field>
+        <field name="model">account.ve.book</field>
+        <field name="arch" type="xml">
+            <list string="Fiscal Books" decoration-muted="state == 'cancel'"
+                decoration-info="state == 'to_approve'" decoration-success="state == 'approved'">
+                <field name="name"/>
+                <field name="book_type"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="last_update" optional="show"/>
+                <field name="state" widget="badge" decoration-warning="state == 'draft'"
+                    decoration-info="state == 'to_approve'" decoration-success="state == 'approved'"
+                    decoration-danger="state == 'cancel'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_account_ve_book_search" model="ir.ui.view">
+        <field name="name">account.ve.book.search</field>
+        <field name="model">account.ve.book</field>
+        <field name="arch" type="xml">
+            <search string="Fiscal Books">
+                <field name="name"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <filter string="Analysis" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Pending Approval" name="to_approve" domain="[('state', '=', 'to_approve')]"/>
+                <filter string="Approved" name="approved" domain="[('state', '=', 'approved')]"/>
+                <filter string="Canceled" name="cancel" domain="[('state', '=', 'cancel')]"/>
+                <separator/>
+                <filter string="Purchase Book" name="purchase" domain="[('book_type', '=', 'purchase')]"/>
+                <filter string="Sales Book" name="sale" domain="[('book_type', '=', 'sale')]"/>
+                <group>
+                    <filter string="Book" name="group_by_book_type" context="{'group_by': 'book_type'}"/>
+                    <filter string="Status" name="group_by_state" context="{'group_by': 'state'}"/>
+                    <filter string="Company" name="group_by_company" context="{'group_by': 'company_id'}"
+                        groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_account_ve_book_form" model="ir.ui.view">
+        <field name="name">account.ve.book.form</field>
+        <field name="model">account.ve.book</field>
+        <field name="arch" type="xml">
+            <form string="Fiscal Book">
+                <header>
+                    <button name="action_update_book" string="Update Book" type="object" class="btn-primary"
+                        invisible="state != 'draft' or last_update"/>
+                    <button name="action_to_approve" string="Send for Approval" type="object" class="btn-primary"
+                        invisible="state != 'draft' or not last_update"/>
+                    <button name="action_update_book" string="Update Book" type="object"
+                        invisible="state != 'draft' or not last_update"/>
+                    <button name="action_approve" string="Approve" type="object" class="btn-primary"
+                        invisible="state != 'to_approve'"/>
+                    <button name="action_print_pdf" string="Print PDF" type="object" invisible="state == 'cancel'"/>
+                    <button name="action_export_xlsx" string="Export Excel" type="object" invisible="state == 'cancel'"/>
+                    <button name="action_draft" string="Back to Analysis" type="object" invisible="state == 'draft'"/>
+                    <button name="action_cancel" string="Cancel" type="object" invisible="state == 'cancel'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,to_approve,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Purchase Book October 2026" readonly="state != 'draft'"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="book_type" widget="radio" readonly="state != 'draft'"/>
+                            <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"
+                                readonly="state != 'draft'"/>
+                            <field name="journal_ids" widget="many2many_tags"
+                                domain="[('type', '=', 'sale' if book_type == 'sale' else 'purchase'), ('company_id', 'child_of', company_id)]"
+                                readonly="state != 'draft'"
+                                options="{'no_create': True}"
+                                placeholder="Todos los diarios"/>
+                            <field name="has_branches" invisible="1"/>
+                            <field name="branch_detail" invisible="not has_branches"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="date_from" readonly="state != 'draft'"/>
+                            <field name="date_to" readonly="state != 'draft'"/>
+                            <field name="last_update"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Fiscal Invoices" name="fiscal_invoices">
+                            <field name="line_ids">
+                                <list decoration-muted="retention_only or transaction_type == '03-ANU'"
+                                    decoration-warning="previous_period">
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="retention_only" column_invisible="1"/>
+                                    <field name="sequence"/>
+                                    <field name="company_id" optional="show" column_invisible="not parent.has_branches"/>
+                                    <field name="previous_period" optional="show" column_invisible="parent.book_type != 'purchase'"/>
+                                    <field name="date"/>
+                                    <field name="z_report" optional="hide" column_invisible="parent.book_type != 'sale'"/>
+                                    <field name="rif"/>
+                                    <field name="partner_name"/>
+                                    <field name="person_type" optional="hide"/>
+                                    <field name="document_type" optional="hide"/>
+                                    <field name="invoice_number"/>
+                                    <field name="control_number"/>
+                                    <field name="debit_note_number" optional="show"/>
+                                    <field name="credit_note_number" optional="show"/>
+                                    <field name="transaction_type"/>
+                                    <field name="affected_invoice" optional="show"/>
+                                    <field name="export_form" optional="hide" column_invisible="parent.book_type != 'sale'"/>
+                                    <field name="import_form" optional="hide" column_invisible="parent.book_type != 'purchase'"/>
+                                    <field name="import_file" optional="hide" column_invisible="parent.book_type != 'purchase'"/>
+                                    <field name="total" sum="Total"/>
+                                    <field name="exempt" sum="Total"/>
+                                    <field name="sdcf" optional="hide" sum="Total"/>
+                                    <field name="export" optional="show" sum="Total" column_invisible="parent.book_type != 'sale'"/>
+                                    <field name="general_base" sum="Total"/>
+                                    <field name="general_rate" optional="hide"/>
+                                    <field name="general_tax" sum="Total"/>
+                                    <field name="reduced_base" optional="hide" sum="Total"/>
+                                    <field name="reduced_rate" optional="hide"/>
+                                    <field name="reduced_tax" optional="hide" sum="Total"/>
+                                    <field name="additional_base" optional="hide" sum="Total"/>
+                                    <field name="additional_rate" optional="hide"/>
+                                    <field name="additional_tax" optional="hide" sum="Total"/>
+                                    <field name="import_exempt" optional="hide" sum="Total" column_invisible="parent.book_type != 'purchase'"/>
+                                    <field name="import_base" optional="show" sum="Total" column_invisible="parent.book_type != 'purchase'"/>
+                                    <field name="import_rate" optional="hide" column_invisible="parent.book_type != 'purchase'"/>
+                                    <field name="import_tax" optional="show" sum="Total" column_invisible="parent.book_type != 'purchase'"/>
+                                    <field name="wh_number"/>
+                                    <field name="wh_date" optional="hide"/>
+                                    <field name="wh_amount" sum="Total"/>
+                                    <field name="move_id" column_invisible="1"/>
+                                    <button name="action_open_move" type="object" icon="open_in_new"
+                                        title="Open document" invisible="not move_id"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Withholdings" name="withholdings">
+                            <field name="retention_ids">
+                                <list decoration-muted="state == 'draft'">
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="retention_id"/>
+                                    <field name="code" optional="show"/>
+                                    <field name="type_retention"/>
+                                    <field name="partner_id"/>
+                                    <field name="date_accounting"/>
+                                    <field name="date_emision" optional="show"/>
+                                    <field name="invoice_numbers"/>
+                                    <field name="base_amount" sum="Total"/>
+                                    <field name="retention_amount" sum="Total"/>
+                                    <field name="state" widget="badge" decoration-warning="state == 'draft'"
+                                        decoration-success="state == 'emitted'" decoration-danger="state == 'cancel'"/>
+                                    <button name="action_open_retention" type="object" icon="open_in_new"
+                                        title="Open withholding receipt" invisible="not retention_id"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Summary" name="summary">
+                            <separator string="Documents"/>
+                            <field name="summary_document_ids">
+                                <list>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="name"/>
+                                    <field name="document_count"/>
+                                    <field name="base_amount"/>
+                                    <field name="tax_amount"/>
+                                    <field name="exempt_amount"/>
+                                    <field name="sdcf_amount"/>
+                                </list>
+                            </field>
+                            <separator string="Withholdings"/>
+                            <field name="summary_retention_ids">
+                                <list>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="name"/>
+                                    <field name="document_count" sum="Total"/>
+                                    <field name="confirmed_count" sum="Total"/>
+                                    <field name="base_amount" sum="Total"/>
+                                    <field name="retention_amount" sum="Total"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_account_ve_book" model="ir.actions.act_window">
+        <field name="name">Fiscal Books</field>
+        <field name="res_model">account.ve.book</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_account_ve_book_search"/>
+        <field name="context">{'search_default_group_by_book_type': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a purchase or sales book</p>
+            <p>Choose the period, press Update Book to load its invoices and withholdings, and send it for approval.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_account_ve_book" name="Fiscal Books"
+        parent="account.account_reports_taxes_and_fiscal_menu" action="action_account_ve_book"
+        groups="account.group_account_invoice" sequence="40"/>
+</odoo>

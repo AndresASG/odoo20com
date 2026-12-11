@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Technical marker of the view nodes of the localization (models/l10n_ve_dmp_scope.py). Do not add users to
+         it: the nodes it marks are shown when the company in use has the Venezuelan Fiscal Localization package,
+         and removed from the views otherwise. -->
+    <record id="group_l10n_ve_dmp_company" model="res.groups">
+        <field name="name">Venezuelan Localization (company in use)</field>
+        <field name="comment">Technical group, without users: marks what the Venezuelan localization shows only to the companies whose Fiscal Localization package is Venezuela.</field>
+    </record>
+</odoo>
