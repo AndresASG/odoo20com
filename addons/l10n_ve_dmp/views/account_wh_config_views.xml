@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ISLR concepts -->
+    <record id="view_account_wh_islr_concept_list" model="ir.ui.view">
+        <field name="name">account.wh.islr.concept.list</field>
+        <field name="model">account.wh.islr.concept</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="withholdable"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_account_wh_islr_concept_form" model="ir.ui.view">
+        <field name="name">account.wh.islr.concept.form</field>
+        <field name="model">account.wh.islr.concept</field>
+        <field name="arch" type="xml">
+            <form string="ISLR Withholding Concept">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <group>
+                        <field name="name"/>
+                        <field name="withholdable"/>
+                        <field name="active" invisible="1"/>
+                    </group>
+                    <field name="rate_ids">
+                        <list editable="bottom">
+                            <field name="code"/>
+                            <field name="name"/>
+                            <field name="base"/>
+                            <field name="tariff"/>
+                            <field name="base_rule" optional="hide"/>
+                            <field name="wh_perc" invisible="tariff == 'tarifa_2'"/>
+                            <field name="minimum"/>
+                            <field name="subtract"/>
+                            <field name="date_from" optional="hide"/>
+                            <field name="date_to" optional="hide"/>
+                            <field name="nature" optional="hide"/>
+                            <field name="residence" optional="hide"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_account_wh_islr_concept_search" model="ir.ui.view">
+        <field name="name">account.wh.islr.concept.search</field>
+        <field name="model">account.wh.islr.concept</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="withholdable" string="Withholdable" domain="[('withholdable', '=', True)]"/>
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_account_wh_islr_concept" model="ir.actions.act_window">
+        <field name="name">ISLR Concepts</field>
+        <field name="res_model">account.wh.islr.concept</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- ISLR rates -->
+    <record id="view_account_wh_islr_rates_list" model="ir.ui.view">
+        <field name="name">account.wh.islr.rates.list</field>
+        <field name="model">account.wh.islr.rates</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="concept_id"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="base"/>
+                <field name="tariff"/>
+                <field name="base_rule" optional="hide"/>
+                <field name="wh_perc" invisible="tariff == 'tarifa_2'"/>
+                <field name="minimum"/>
+                <field name="subtract"/>
+                <field name="date_from" optional="hide"/>
+                <field name="date_to" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_account_wh_islr_rates_search" model="ir.ui.view">
+        <field name="name">account.wh.islr.rates.search</field>
+        <field name="model">account.wh.islr.rates</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="concept_id"/>
+                <field name="code"/>
+                <field name="name"/>
+                <group>
+                    <filter name="group_concept" string="Concept" context="{'group_by': 'concept_id'}"/>
+                    <filter name="group_name" string="Person Type" context="{'group_by': 'name'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_account_wh_islr_rates" model="ir.actions.act_window">
+        <field name="name">ISLR Rates</field>
+        <field name="res_model">account.wh.islr.rates</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- Brackets of the progressive tariffs (Tarifa N° 2) -->
+    <record id="view_account_wh_islr_bracket_list" model="ir.ui.view">
+        <field name="name">account.wh.islr.bracket.list</field>
+        <field name="model">account.wh.islr.bracket</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="tariff"/>
+                <field name="up_to_ut"/>
+                <field name="rate"/>
+                <field name="subtract_ut"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_account_wh_islr_bracket" model="ir.actions.act_window">
+        <field name="name">ISLR Tariff Brackets</field>
+        <field name="res_model">account.wh.islr.bracket</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- Tax Unit -->
+    <record id="view_account_wh_ut_list" model="ir.ui.view">
+        <field name="name">account.wh.ut.list</field>
+        <field name="model">account.wh.ut</field>
+        <field name="arch" type="xml">
+            <list editable="top">
+                <field name="date"/>
+                <field name="amount"/>
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_account_wh_ut" model="ir.actions.act_window">
+        <field name="name">Tax Unit</field>
+        <field name="res_model">account.wh.ut</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- Municipal concepts -->
+    <record id="view_account_wh_municipal_rates_list" model="ir.ui.view">
+        <field name="name">account.wh.municipal.rates.list</field>
+        <field name="model">account.wh.municipal.rates</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="rate"/>
+                <field name="ordenanza"/>
+                <field name="description" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_account_wh_municipal_rates" model="ir.actions.act_window">
+        <field name="name">Municipal Concepts</field>
+        <field name="res_model">account.wh.municipal.rates</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <menuitem id="menu_ve_withholding_config" name="Venezuelan Withholdings"
+        parent="account.menu_finance_configuration" sequence="40"
+        groups="account.group_account_manager"/>
+    <menuitem id="menu_account_wh_islr_concept" name="ISLR Concepts"
+        parent="menu_ve_withholding_config" action="action_account_wh_islr_concept" sequence="10"/>
+    <menuitem id="menu_account_wh_islr_rates" name="ISLR Rates"
+        parent="menu_ve_withholding_config" action="action_account_wh_islr_rates" sequence="20"/>
+    <menuitem id="menu_account_wh_islr_bracket" name="ISLR Tariff Brackets"
+        parent="menu_ve_withholding_config" action="action_account_wh_islr_bracket" sequence="25"/>
+    <menuitem id="menu_account_wh_ut" name="Tax Unit"
+        parent="menu_ve_withholding_config" action="action_account_wh_ut" sequence="30"/>
+    <menuitem id="menu_account_wh_municipal_rates" name="Municipal Concepts"
+        parent="menu_ve_withholding_config" action="action_account_wh_municipal_rates" sequence="40"/>
+</odoo>

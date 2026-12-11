@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_account_wh_islr_employee_list" model="ir.ui.view">
+        <field name="name">account.wh.islr.employee.list</field>
+        <field name="model">account.wh.islr.employee</field>
+        <field name="arch" type="xml">
+            <list string="Employee ISLR Withholdings" editable="bottom">
+                <field name="date"/>
+                <field name="name"/>
+                <field name="rif"/>
+                <field name="concept_code" optional="hide"/>
+                <field name="amount" sum="Total"/>
+                <field name="rate"/>
+                <field name="withheld_amount" sum="Total"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_account_wh_islr_employee_search" model="ir.ui.view">
+        <field name="name">account.wh.islr.employee.search</field>
+        <field name="model">account.wh.islr.employee</field>
+        <field name="arch" type="xml">
+            <search string="Employee ISLR Withholdings">
+                <field name="name"/>
+                <field name="rif"/>
+                <filter name="filter_date" string="Payment Date" date="date"/>
+                <group>
+                    <filter name="group_month" string="Month" context="{'group_by': 'date:month'}"/>
+                    <filter name="group_employee" string="Employee" context="{'group_by': 'name'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_account_wh_islr_employee" model="ir.actions.act_window">
+        <field name="name">Employee ISLR Withholdings</field>
+        <field name="res_model">account.wh.islr.employee</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'search_default_group_month': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Register the ISLR withheld from the salaries of the employees</p>
+            <p>Enter or import (Favorites &gt; Import records) one line per employee and payment. The monthly
+                ISLR XML of the SENIAT reports them with concept 001.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_account_wh_islr_employee" name="Employee ISLR Withholdings"
+        parent="menu_account_retention_supplier" action="action_account_wh_islr_employee" sequence="25"/>
+</odoo>

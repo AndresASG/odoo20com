@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Same page as the books of DU-CA: 340 x 220 mm, wider than tall -->
+    <record id="paperformat_ve_book" model="report.paperformat">
+        <field name="name">Venezuela - Libro (340 x 220 mm)</field>
+        <field name="format">custom</field>
+        <field name="page_width">340</field>
+        <field name="page_height">220</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">10</field>
+        <field name="margin_bottom">10</field>
+        <field name="margin_left">5</field>
+        <field name="margin_right">5</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">20</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_ve_book" model="ir.actions.report">
+        <field name="name">Purchase / Sales Book</field>
+        <field name="model">account.ve.book</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">l10n_ve_dmp.report_ve_book</field>
+        <field name="paperformat_id" ref="paperformat_ve_book"/>
+        <field name="print_report_name">('Libro_de_Ventas' if object.book_type == 'sale' else 'Libro_de_Compras') + '_%s_%s' % (object.date_from, object.date_to)</field>
+    </record>
+
+    <!-- Look of the books of DU-CA: yellow headings and totals, black borders, everything centered -->
+    <template id="report_ve_book_style">
+        <style>
+            .o_ve_book table { border-collapse: collapse; }
+            .o_ve_book .o_ve_book_table { width: 100%; }
+            .o_ve_book .o_ve_book_table th,
+            .o_ve_book .o_ve_book_table td { padding: 1px 2px; text-align: center; vertical-align: middle; }
+            .o_ve_book .o_ve_book_cell { border: 1px solid #000000; }
+            .o_ve_book .o_ve_book_heading { background-color: #fff5af; color: #000000; border: 1px solid #000000; }
+            .o_ve_book .o_ve_book_blank { border: none; }
+            .o_ve_book .o_ve_book_caption { border: none; text-align: left !important; }
+            .o_ve_book .o_ve_book_line { height: 13px; }
+            .o_ve_book .o_ve_book_summary { margin: 0 auto; border: 1px solid #000000; font-size: 10px; }
+            .o_ve_book .o_ve_book_summary th,
+            .o_ve_book .o_ve_book_summary td { border: 1px solid #000000; padding: 3px 5px; text-align: center; }
+            .o_ve_book .o_ve_book_summary td.o_ve_book_label { text-align: left; }
+            .o_ve_book .o_ve_book_summary .o_ve_book_heading { font-weight: bold; }
+        </style>
+    </template>
+
+    <!-- A table of the book: group headings, column headings, lines and totals -->
+    <template id="report_ve_book_table">
+        <!-- Sales: 10px all through; purchases (more columns): 6px column headings and lines -->
+        <t t-set="small" t-value="'6px' if not data['is_sale'] else '10px'"/>
+        <table class="o_ve_book_table">
+            <thead>
+                <tr t-if="caption" style="font-size: 10px;">
+                    <th class="o_ve_book_caption" t-att-colspan="len(data['columns'])" t-out="caption"/>
+                </tr>
+                <tr t-if="not caption" style="font-size: 10px;">
+                    <th t-foreach="data['column_groups']" t-as="group" t-att-colspan="group[1]"
+                        t-att-class="'o_ve_book_heading' if group[0] else 'o_ve_book_blank'" t-out="group[0]"/>
+                </tr>
+                <tr t-att-style="'font-size: %s; height: 60px;' % small">
+                    <th t-foreach="data['columns']" t-as="col" class="o_ve_book_heading" t-out="col[0]"/>
+                </tr>
+            </thead>
+            <tbody t-att-style="'font-size: %s;' % small">
+                <tr t-foreach="lines" t-as="line" class="o_ve_book_line">
+                    <td t-foreach="data['columns']" t-as="col" class="o_ve_book_cell"
+                        t-out="data['format_value'](line[col[1]], col[2])"/>
+                </tr>
+                <tr><td class="o_ve_book_blank">&#160;</td></tr>
+                <!-- Totals: the label over the column before the first amount, cells up to the last amount -->
+                <tr class="o_ve_book_line">
+                    <t t-foreach="data['columns']" t-as="col">
+                        <td t-if="col_index &lt; data['totals_label_index']" class="o_ve_book_blank"/>
+                        <td t-elif="col_index == data['totals_label_index']" class="o_ve_book_heading">TOTALES:</td>
+                        <td t-elif="col_index &lt;= data['totals_end_index']" class="o_ve_book_heading">
+                            <t t-if="col[2] == 'amount'" t-out="data['format_value'](totals[col[1]], 'amount')"/>
+                        </td>
+                    </t>
+                </tr>
+            </tbody>
+        </table>
+    </template>
+
+    <template id="report_ve_book">
+        <t t-call="web.html_container">
+            <t t-foreach="books_data" t-as="data">
+                <!-- The consolidated book, then one per branch when asked: each starts a page -->
+                <t t-foreach="data['sections']" t-as="section">
+                    <t t-set="company" t-value="section['company']"/>
+                    <t t-set="summary" t-value="section['summary']"/>
+                    <t t-set="fmt" t-value="data['format_value']"/>
+                    <div class="article o_ve_book">
+                        <t t-call="l10n_ve_dmp.report_ve_book_style"/>
+                        <div class="page">
+                            <div class="text-start">
+                                <h5><b>Nombre de la Empresa:</b> <span t-out="company.name"/></h5>
+                                <h5><b>RIF.:</b> <span t-out="section['company_rif']"/></h5>
+                                <h5><b>Dirección de la Empresa:</b> <span t-out="section['company_address']"/></h5>
+                                <h5 t-if="section['taxpayer_type']"><b>Tipo de Contribuyente:</b> <span t-out="section['taxpayer_type']"/></h5>
+                            </div>
+                            <div class="text-center">
+                                <h2 t-if="data['is_sale']"><b t-out="section['title']"/></h2>
+                                <h3 t-else=""><b t-out="section['title']"/></h3>
+                                <h5>
+                                    Desde: <span t-out="fmt(data['date_from'], 'date')"/>
+                                    &#160;Hasta: <span t-out="fmt(data['date_to'], 'date')"/>
+                                </h5>
+                            </div>
+
+                            <t t-call="l10n_ve_dmp.report_ve_book_table"
+                                caption="False"
+                                lines="section['lines']"
+                                totals="section['totals']"/>
+                            <br/>
+
+                            <!-- As in DU-CA: a narrower summary on sales, the whole width on purchases -->
+                            <table class="o_ve_book_summary" t-att-style="'width: 75%;' if data['is_sale'] else 'width: 100%;'">
+                                <thead>
+                                    <tr class="o_ve_book_heading">
+                                        <th t-out="'RESUMEN DE LIBRO DE VENTAS' if data['is_sale'] else 'RESUMEN DE LIBRO DE COMPRAS'"/>
+                                        <th style="width: 20%;">Base Imponible</th>
+                                        <th style="width: 20%;" t-out="'Débito Fiscal' if data['is_sale'] else 'Crédito Fiscal'"/>
+                                        <th t-if="summary['show_withheld']" style="width: 20%;">IVA Retenido por el Comprador</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="summary['rows']" t-as="row">
+                                        <td class="o_ve_book_label" t-out="row['label']"/>
+                                        <td t-out="fmt(row['base'], 'amount')"/>
+                                        <td t-out="fmt(row['tax'], 'amount')"/>
+                                        <td t-if="summary['show_withheld']" t-out="fmt(row['withheld'], 'amount')"/>
+                                    </tr>
+                                    <tr t-foreach="[summary['total']] + summary['extra_rows']" t-as="row"
+                                        class="o_ve_book_heading" style="font-weight: bold;">
+                                        <td class="o_ve_book_label" t-out="row['label']"/>
+                                        <td><t t-if="row['base'] is not None" t-out="fmt(row['base'], 'amount')"/></td>
+                                        <td t-out="fmt(row['tax'], 'amount')"/>
+                                        <td t-if="summary['show_withheld']" t-out="fmt(row['withheld'], 'amount')"/>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <!-- Purchase documents of earlier periods booked in this one, after the summary -->
+                            <t t-if="section['adjustment_lines']">
+                                <br/>
+                                <t t-call="l10n_ve_dmp.report_ve_book_table"
+                                    caption.f="AJUSTE A CRÉDITOS FISCALES DE PERÍODOS ANTERIORES"
+                                    lines="section['adjustment_lines']"
+                                    totals="section['adjustment_totals']"/>
+                            </t>
+                        </div>
+                    </div>
+                    <div class="footer o_ve_book">
+                        <div class="text-end" style="border-top: 1px solid #000000; padding-top: 10px;">
+                            Pag: <span class="page"/> / <span class="topage"/>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

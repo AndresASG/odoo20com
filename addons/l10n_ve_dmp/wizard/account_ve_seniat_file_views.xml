@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_account_ve_seniat_file_form" model="ir.ui.view">
+        <field name="name">account.ve.seniat.file.form</field>
+        <field name="model">account.ve.seniat.file</field>
+        <field name="arch" type="xml">
+            <form string="SENIAT Withholding Files">
+                <group>
+                    <group>
+                        <field name="file_type" widget="radio"/>
+                        <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"/>
+                        <field name="journal_type" invisible="1"/>
+                        <field name="journal_ids" widget="many2many_tags"
+                            domain="[('type', '=', journal_type), ('company_id', 'child_of', company_id)]"
+                            options="{'no_create': True}"
+                            placeholder="Todos los diarios"/>
+                    </group>
+                    <group>
+                        <field name="year" options="{'enable_formatting': false}"/>
+                        <field name="month"/>
+                        <field name="fortnight" invisible="file_type != 'iva_txt'" required="file_type == 'iva_txt'"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_generate" string="Generate File" type="object" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_account_ve_seniat_file" model="ir.actions.act_window">
+        <field name="name">SENIAT Withholding Files</field>
+        <field name="res_model">account.ve.seniat.file</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_account_ve_seniat_file" name="SENIAT Files (TXT / XML)"
+        parent="account.account_reports_taxes_and_fiscal_menu" action="action_account_ve_seniat_file"
+        groups="account.group_account_invoice" sequence="42"/>
+</odoo>

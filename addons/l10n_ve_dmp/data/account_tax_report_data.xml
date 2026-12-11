@@ -1,0 +1,425 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo auto_sequence="1">
+    <!--
+        IVA return of Venezuela (Forma 30), with the rows of the summary of the purchase and sales books
+        (AccountVeBook._get_summary), so that the report and the books can be read against each other.
+
+        This is data of the community 'account' module: account.report, account.report.line and
+        account.report.expression all live there, so the file loads without account_reports, the Enterprise
+        module that displays the report.
+
+        The tax_tags expressions below create the tax grids (account.account.tag of Venezuela) that the IVA
+        taxes carry on their repartition lines. Their formulas are the names in IVA_TAX_TAGS
+        (models/account_tax_group.py), which is the only place those names are written down: a rename has to
+        happen here and there in the same commit, or every chart load fails with the native missing-grid
+        error. Sales are credits in the accounts, so their formulas are negated and the report shows them
+        positive; credit notes subtract by the sign of their own balance.
+
+        The IVA customers withhold from the company is on no tax: its grid (IVA_WITHHELD_TAG) goes on the
+        withholding line of the entry of those receipts, and the report subtracts it from the tax of the period.
+        Withholdings accumulated from earlier periods are not carried over: the return asks for them apart.
+
+        Imports and exports are not told apart by their taxes but by the document (Import Invoice, Export
+        Form Number), exactly as the books do it. So the import and export rows are domain expressions that
+        sum the grids of the flagged documents, and the rows of internal operations are aggregations that
+        subtract them from the totals of the grids. Those totals sit in expressions whose labels (exempt,
+        sdcf, base_tag, tax_tag) are not columns of the report, so they are computed but not displayed.
+
+        Known differences from the books, on purpose (see the module README):
+        - documents marked "Exclude from the Book?" are in the report, because grids belong to journal
+          items, not to documents;
+        - invoice lines without any IVA tax are counted as exempt by the books, but carry no grid and stay
+          out of the report: such lines need the exempt or the "Gravado" tax;
+        - purchases of an earlier period booked in this one sit in the normal rows here, while the books
+          show them apart as adjustments to the tax credits of previous periods;
+        - a line carrying two IVA taxes of different classes has its base in both classes here, while the
+          books count it once, in the highest one;
+        - withholdings on documents marked "Exclude from the Book?" are in the report, for the same reason;
+        - a receipt cancelled in a later period stays in the month of its entry, with its reversal in the month
+          of the cancellation, while the books generated afterwards leave it out of both;
+        - the withholdings accumulated from earlier periods, the excess credit of the previous period and the
+          exonerated debit certificates of the Forma 30 are out of this report.
+    -->
+    <record id="tax_report_ve" model="account.report">
+        <field name="name">VAT Return</field>
+        <field name="root_report_id" ref="account.generic_tax_report"/>
+        <field name="country_id" ref="base.ve"/>
+        <field name="allow_foreign_vat" eval="True"/>
+        <field name="availability_condition">country</field>
+        <field name="column_ids">
+            <record id="tax_report_ve_column_base" model="account.report.column">
+                <field name="name">Base</field>
+                <field name="expression_label">base</field>
+                <field name="figure_type">monetary</field>
+            </record>
+            <record id="tax_report_ve_column_tax" model="account.report.column">
+                <field name="name">VAT</field>
+                <field name="expression_label">tax</field>
+                <field name="figure_type">monetary</field>
+            </record>
+        </field>
+        <field name="line_ids">
+
+            <!-- Débitos fiscales -->
+            <record id="tax_report_ve_line_sales" model="account.report.line">
+                <field name="name">Output tax</field>
+                <field name="hierarchy_level">0</field>
+                <field name="children_ids">
+                    <record id="tax_report_ve_line_s_exe" model="account.report.line">
+                        <field name="name">Internal sales not taxed (exempt / exonerated)</field>
+                        <field name="code">VE_S_EXE</field>
+                        <field name="expression_ids">
+                            <record id="tax_report_ve_line_s_exe_exempt" model="account.report.expression">
+                                <field name="label">exempt</field>
+                                <field name="engine">tax_tags</field>
+                                <field name="formula">-Ventas exentas (base)</field>
+                            </record>
+                            <record id="tax_report_ve_line_s_exe_sdcf" model="account.report.expression">
+                                <field name="label">sdcf</field>
+                                <field name="engine">tax_tags</field>
+                                <field name="formula">-Ventas SDCF (base)</field>
+                            </record>
+                            <record id="tax_report_ve_line_s_exe_base" model="account.report.expression">
+                                <field name="label">base</field>
+                                <field name="engine">aggregation</field>
+                                <field name="formula">VE_S_EXE.exempt + VE_S_EXE.sdcf - VE_S_EXP.base</field>
+                            </record>
+                        </field>
+                    </record>
+                    <record id="tax_report_ve_line_s_exp" model="account.report.line">
+                        <field name="name">Export sales</field>
+                        <field name="code">VE_S_EXP</field>
+                        <field name="expression_ids">
+                            <record id="tax_report_ve_line_s_exp_base" model="account.report.expression">
+                                <field name="label">base</field>
+                                <field name="engine">domain</field>
+                                <field name="formula">[('move_id.export_form_number', '!=', False), ('tax_tag_ids', 'any', [('name', 'in', ['Ventas exentas (base)', 'Ventas SDCF (base)']), ('applicability', '=', 'taxes'), ('country_id.code', '=', 'VE')])]</field>
+                                <field name="subformula">-sum</field>
+                            </record>
+                        </field>
+                    </record>
+                    <record id="tax_report_ve_line_s_gen" model="account.report.line">
+                        <field name="name">Internal sales taxed at the general rate</field>
+                        <field name="code">VE_S_GEN</field>
+                        <field name="expression_ids">
+                            <record id="tax_report_ve_line_s_gen_base" model="account.report.expression">
+                                <field name="label">base</field>
+                                <field name="engine">tax_tags</field>
+                                <field name="formula">-Ventas alicuota general (base)</field>
+                            </record>
+                            <record id="tax_report_ve_line_s_gen_tax" model="account.report.expression">
+                                <field name="label">tax</field>
+                                <field name="engine">tax_tags</field>
+                                <field name="formula">-Ventas alicuota general (IVA)</field>
+                            </record>
+                        </field>
+                    </record>
+                    <record id="tax_report_ve_line_s_add" model="account.report.line">
+                        <field name="name">Internal sales taxed at the general plus additional rate</field>
+                        <field name="code">VE_S_ADD</field>
+                        <field name="expression_ids">
+                            <record id="tax_report_ve_line_s_add_base" model="account.report.expression">
+                                <field name="label">base</field>
+                                <field name="engine">tax_tags</field>
+                                <field name="formula">-Ventas alicuota general mas adicional (base)</field>
+                            </record>
+                            <record id="tax_report_ve_line_s_add_tax" model="account.report.expression">
+                                <field name="label">tax</field>
+                                <field name="engine">tax_tags</field>
+                                <field name="formula">-Ventas alicuota general mas adicional (IVA)</field>
+                            </record>
+                        </field>
+                    </record>
+                    <record id="tax_report_ve_line_s_red" model="account.report.line">
+                        <field name="name">Internal sales taxed at the reduced rate</field>
+                        <field name="code">VE_S_RED</field>
+                        <field name="expression_ids">
+                            <record id="tax_report_ve_line_s_red_base" model="account.report.expression">
+                                <field name="label">base</field>
+                                <field name="engine">tax_tags</field>
+                                <field name="formula">-Ventas alicuota reducida (base)</field>
+                            </record>
+                            <record id="tax_report_ve_line_s_red_tax" model="account.report.expression">
+                                <field name="label">tax</field>
+                                <field name="engine">tax_tags</field>
+                                <field name="formula">-Ventas alicuota reducida (IVA)</field>
+                            </record>
+                        </field>
+                    </record>
+                    <record id="tax_report_ve_line_s_tot" model="account.report.line">
+                        <field name="name">Total sales and output tax</field>
+                        <field name="code">VE_S_TOT</field>
+                        <field name="expression_ids">
+                            <record id="tax_report_ve_line_s_tot_base" model="account.report.expression">
+                                <field name="label">base</field>
+                                <field name="engine">aggregation</field>
+                                <field name="formula">VE_S_EXE.base + VE_S_EXP.base + VE_S_GEN.base + VE_S_ADD.base + VE_S_RED.base</field>
+                            </record>
+                            <record id="tax_report_ve_line_s_tot_tax" model="account.report.expression">
+                                <field name="label">tax</field>
+                                <field name="engine">aggregation</field>
+                                <field name="formula">VE_S_GEN.tax + VE_S_ADD.tax + VE_S_RED.tax</field>
+                            </record>
+                        </field>
+                    </record>
+                </field>
+            </record>
+
+            <!-- Créditos fiscales -->
+            <record id="tax_report_ve_line_purchases" model="account.report.line">
+                <field name="name">Tax credits</field>
+                <field name="hierarchy_level">0</field>
+                <field name="children_ids">
+                    <record id="tax_report_ve_line_p_exe" model="account.report.line">
+                        <field name="name">Internal purchases not taxed and/or without right to tax credit</field>
+                        <field name="code">VE_P_EXE</field>
+                        <field name="expression_ids">
+                            <record id="tax_report_ve_line_p_exe_exempt" model="account.report.expression">
+                                <field name="label">exempt</field>
+                                <field name="engine">tax_tags</field>
+                                <field name="formula">Compras exentas (base)</field>
+                            </record>
+                            <record id="tax_report_ve_line_p_exe_sdcf" model="account.report.expression">
+                                <field name="label">sdcf</field>
+                                <field name="engine">tax_tags</field>
+                                <field name="formula">Compras SDCF (base)</field>
+                            </record>
+                            <record id="tax_report_ve_line_p_exe_base" model="account.report.expression">
+                                <field name="label">base</field>
+                                <field name="engine">aggregation</field>
+                                <field name="formula">VE_P_EXE.exempt + VE_P_EXE.sdcf - VE_P_IMP_EXE.base</field>
+                            </record>
+                        </field>
+                    </record>
+                    <record id="tax_report_ve_line_p_imp_exe" model="account.report.line">
+                        <field name="name">Imports not taxed and/or without right to tax credit</field>
+                        <field name="code">VE_P_IMP_EXE</field>
+                        <field name="expression_ids">
+                            <record id="tax_report_ve_line_p_imp_exe_base" model="account.report.expression">
+                                <field name="label">base</field>
+                                <field name="engine">domain</field>
+                                <field name="formula">[('move_id.is_import_invoice', '=', True), ('tax_tag_ids', 'any', [('name', 'in', ['Compras exentas (base)', 'Compras SDCF (base)']), ('applicability', '=', 'taxes'), ('country_id.code', '=', 'VE')])]</field>
+                                <field name="subformula">sum</field>
+                            </record>
+                        </field>
+                    </record>
+                    <record id="tax_report_ve_line_p_imp_gen" model="account.report.line">
+                        <field name="name">Imports taxed at the general rate</field>
+                        <field name="code">VE_P_IMP_GEN</field>
+                        <field name="expression_ids">
+                            <record id="tax_report_ve_line_p_imp_gen_base" model="account.report.expression">
+                                <field name="label">base</field>
+                                <field name="engine">domain</field>
+                                <field name="formula">[('move_id.is_import_invoice', '=', True), ('tax_tag_ids', 'any', [('name', '=', 'Compras alicuota general (base)'), ('applicability', '=', 'taxes'), ('country_id.code', '=', 'VE')])]</field>
+                                <field name="subformula">sum</field>
+                            </record>
+                            <record id="tax_report_ve_line_p_imp_gen_tax" model="account.report.expression">
+                                <field name="label">tax</field>
+                                <field name="engine">domain</field>
+                                <field name="formula">[('move_id.is_import_invoice', '=', True), ('tax_tag_ids', 'any', [('name', '=', 'Compras alicuota general (IVA)'), ('applicability', '=', 'taxes'), ('country_id.code', '=', 'VE')])]</field>
+                                <field name="subformula">sum</field>
+                            </record>
+                        </field>
+                    </record>
+                    <record id="tax_report_ve_line_p_imp_add" model="account.report.line">
+                        <field name="name">Imports taxed at the general plus additional rate</field>
+                        <field name="code">VE_P_IMP_ADD</field>
+                        <field name="expression_ids">
+                            <record id="tax_report_ve_line_p_imp_add_base" model="account.report.expression">
+                                <field name="label">base</field>
+                                <field name="engine">domain</field>
+                                <field name="formula">[('move_id.is_import_invoice', '=', True), ('tax_tag_ids', 'any', [('name', '=', 'Compras alicuota general mas adicional (base)'), ('applicability', '=', 'taxes'), ('country_id.code', '=', 'VE')])]</field>
+                                <field name="subformula">sum</field>
+                            </record>
+                            <record id="tax_report_ve_line_p_imp_add_tax" model="account.report.expression">
+                                <field name="label">tax</field>
+                                <field name="engine">domain</field>
+                                <field name="formula">[('move_id.is_import_invoice', '=', True), ('tax_tag_ids', 'any', [('name', '=', 'Compras alicuota general mas adicional (IVA)'), ('applicability', '=', 'taxes'), ('country_id.code', '=', 'VE')])]</field>
+                                <field name="subformula">sum</field>
+                            </record>
+                        </field>
+                    </record>
+                    <record id="tax_report_ve_line_p_imp_red" model="account.report.line">
+                        <field name="name">Imports taxed at the reduced rate</field>
+                        <field name="code">VE_P_IMP_RED</field>
+                        <field name="expression_ids">
+                            <record id="tax_report_ve_line_p_imp_red_base" model="account.report.expression">
+                                <field name="label">base</field>
+                                <field name="engine">domain</field>
+                                <field name="formula">[('move_id.is_import_invoice', '=', True), ('tax_tag_ids', 'any', [('name', '=', 'Compras alicuota reducida (base)'), ('applicability', '=', 'taxes'), ('country_id.code', '=', 'VE')])]</field>
+                                <field name="subformula">sum</field>
+                            </record>
+                            <record id="tax_report_ve_line_p_imp_red_tax" model="account.report.expression">
+                                <field name="label">tax</field>
+                                <field name="engine">domain</field>
+                                <field name="formula">[('move_id.is_import_invoice', '=', True), ('tax_tag_ids', 'any', [('name', '=', 'Compras alicuota reducida (IVA)'), ('applicability', '=', 'taxes'), ('country_id.code', '=', 'VE')])]</field>
+                                <field name="subformula">sum</field>
+                            </record>
+                        </field>
+                    </record>
+                    <record id="tax_report_ve_line_p_gen" model="account.report.line">
+                        <field name="name">Internal purchases taxed at the general rate</field>
+                        <field name="code">VE_P_GEN</field>
+                        <field name="expression_ids">
+                            <record id="tax_report_ve_line_p_gen_base_tag" model="account.report.expression">
+                                <field name="label">base_tag</field>
+                                <field name="engine">tax_tags</field>
+                                <field name="formula">Compras alicuota general (base)</field>
+                            </record>
+                            <record id="tax_report_ve_line_p_gen_tax_tag" model="account.report.expression">
+                                <field name="label">tax_tag</field>
+                                <field name="engine">tax_tags</field>
+                                <field name="formula">Compras alicuota general (IVA)</field>
+                            </record>
+                            <record id="tax_report_ve_line_p_gen_base" model="account.report.expression">
+                                <field name="label">base</field>
+                                <field name="engine">aggregation</field>
+                                <field name="formula">VE_P_GEN.base_tag - VE_P_IMP_GEN.base</field>
+                            </record>
+                            <record id="tax_report_ve_line_p_gen_tax" model="account.report.expression">
+                                <field name="label">tax</field>
+                                <field name="engine">aggregation</field>
+                                <field name="formula">VE_P_GEN.tax_tag - VE_P_IMP_GEN.tax</field>
+                            </record>
+                        </field>
+                    </record>
+                    <record id="tax_report_ve_line_p_add" model="account.report.line">
+                        <field name="name">Internal purchases taxed at the general plus additional rate</field>
+                        <field name="code">VE_P_ADD</field>
+                        <field name="expression_ids">
+                            <record id="tax_report_ve_line_p_add_base_tag" model="account.report.expression">
+                                <field name="label">base_tag</field>
+                                <field name="engine">tax_tags</field>
+                                <field name="formula">Compras alicuota general mas adicional (base)</field>
+                            </record>
+                            <record id="tax_report_ve_line_p_add_tax_tag" model="account.report.expression">
+                                <field name="label">tax_tag</field>
+                                <field name="engine">tax_tags</field>
+                                <field name="formula">Compras alicuota general mas adicional (IVA)</field>
+                            </record>
+                            <record id="tax_report_ve_line_p_add_base" model="account.report.expression">
+                                <field name="label">base</field>
+                                <field name="engine">aggregation</field>
+                                <field name="formula">VE_P_ADD.base_tag - VE_P_IMP_ADD.base</field>
+                            </record>
+                            <record id="tax_report_ve_line_p_add_tax" model="account.report.expression">
+                                <field name="label">tax</field>
+                                <field name="engine">aggregation</field>
+                                <field name="formula">VE_P_ADD.tax_tag - VE_P_IMP_ADD.tax</field>
+                            </record>
+                        </field>
+                    </record>
+                    <record id="tax_report_ve_line_p_red" model="account.report.line">
+                        <field name="name">Internal purchases taxed at the reduced rate</field>
+                        <field name="code">VE_P_RED</field>
+                        <field name="expression_ids">
+                            <record id="tax_report_ve_line_p_red_base_tag" model="account.report.expression">
+                                <field name="label">base_tag</field>
+                                <field name="engine">tax_tags</field>
+                                <field name="formula">Compras alicuota reducida (base)</field>
+                            </record>
+                            <record id="tax_report_ve_line_p_red_tax_tag" model="account.report.expression">
+                                <field name="label">tax_tag</field>
+                                <field name="engine">tax_tags</field>
+                                <field name="formula">Compras alicuota reducida (IVA)</field>
+                            </record>
+                            <record id="tax_report_ve_line_p_red_base" model="account.report.expression">
+                                <field name="label">base</field>
+                                <field name="engine">aggregation</field>
+                                <field name="formula">VE_P_RED.base_tag - VE_P_IMP_RED.base</field>
+                            </record>
+                            <record id="tax_report_ve_line_p_red_tax" model="account.report.expression">
+                                <field name="label">tax</field>
+                                <field name="engine">aggregation</field>
+                                <field name="formula">VE_P_RED.tax_tag - VE_P_IMP_RED.tax</field>
+                            </record>
+                        </field>
+                    </record>
+                    <record id="tax_report_ve_line_p_tot" model="account.report.line">
+                        <field name="name">Total purchases and tax credits of the period</field>
+                        <field name="code">VE_P_TOT</field>
+                        <field name="expression_ids">
+                            <record id="tax_report_ve_line_p_tot_base" model="account.report.expression">
+                                <field name="label">base</field>
+                                <field name="engine">aggregation</field>
+                                <field name="formula">VE_P_EXE.base + VE_P_IMP_EXE.base + VE_P_IMP_GEN.base + VE_P_IMP_ADD.base + VE_P_IMP_RED.base + VE_P_GEN.base + VE_P_ADD.base + VE_P_RED.base</field>
+                            </record>
+                            <record id="tax_report_ve_line_p_tot_tax" model="account.report.expression">
+                                <field name="label">tax</field>
+                                <field name="engine">aggregation</field>
+                                <field name="formula">VE_P_IMP_GEN.tax + VE_P_IMP_ADD.tax + VE_P_IMP_RED.tax + VE_P_GEN.tax + VE_P_ADD.tax + VE_P_RED.tax</field>
+                            </record>
+                        </field>
+                    </record>
+                </field>
+            </record>
+
+            <!-- Autoliquidación -->
+            <record id="tax_report_ve_line_result" model="account.report.line">
+                <field name="name">Self-assessment</field>
+                <field name="hierarchy_level">0</field>
+                <field name="children_ids">
+                    <record id="tax_report_ve_line_payable" model="account.report.line">
+                        <field name="name">Tax payable for the period</field>
+                        <field name="code">VE_PAY</field>
+                        <field name="expression_ids">
+                            <record id="tax_report_ve_line_payable_tax" model="account.report.expression">
+                                <field name="label">tax</field>
+                                <field name="engine">aggregation</field>
+                                <field name="formula">VE_S_TOT.tax - VE_P_TOT.tax</field>
+                                <field name="subformula">if_above(VES(0))</field>
+                            </record>
+                        </field>
+                    </record>
+                    <record id="tax_report_ve_line_excess" model="account.report.line">
+                        <field name="name">Excess tax credits for the next period</field>
+                        <field name="code">VE_EXC</field>
+                        <field name="expression_ids">
+                            <record id="tax_report_ve_line_excess_tax" model="account.report.expression">
+                                <field name="label">tax</field>
+                                <field name="engine">aggregation</field>
+                                <field name="formula">VE_P_TOT.tax - VE_S_TOT.tax</field>
+                                <field name="subformula">if_above(VES(0))</field>
+                            </record>
+                        </field>
+                    </record>
+                    <record id="tax_report_ve_line_withheld" model="account.report.line">
+                        <field name="name">IVA withheld by customers in the period</field>
+                        <field name="code">VE_WH</field>
+                        <field name="expression_ids">
+                            <record id="tax_report_ve_line_withheld_tax" model="account.report.expression">
+                                <field name="label">tax</field>
+                                <field name="engine">tax_tags</field>
+                                <field name="formula">Retenciones de IVA soportadas</field>
+                            </record>
+                        </field>
+                    </record>
+                    <record id="tax_report_ve_line_payable_net" model="account.report.line">
+                        <field name="name">Tax payable after the withholdings of the period</field>
+                        <field name="code">VE_NET</field>
+                        <field name="expression_ids">
+                            <record id="tax_report_ve_line_payable_net_tax" model="account.report.expression">
+                                <field name="label">tax</field>
+                                <field name="engine">aggregation</field>
+                                <field name="formula">VE_PAY.tax - VE_WH.tax</field>
+                                <field name="subformula">if_above(VES(0))</field>
+                            </record>
+                        </field>
+                    </record>
+                    <record id="tax_report_ve_line_withheld_excess" model="account.report.line">
+                        <field name="name">Withholdings of the period not deducted</field>
+                        <field name="code">VE_WH_EXC</field>
+                        <field name="expression_ids">
+                            <record id="tax_report_ve_line_withheld_excess_tax" model="account.report.expression">
+                                <field name="label">tax</field>
+                                <field name="engine">aggregation</field>
+                                <field name="formula">VE_WH.tax - VE_PAY.tax</field>
+                                <field name="subformula">if_above(VES(0))</field>
+                            </record>
+                        </field>
+                    </record>
+                </field>
+            </record>
+        </field>
+    </record>
+</odoo>

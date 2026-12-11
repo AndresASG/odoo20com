@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Tarifa N° 2 (Decreto 1.808, art. 9, parágrafo primero), on the net amounts accumulated in the fiscal year -->
+        <record id="islr_bracket_t2_1" model="account.wh.islr.bracket">
+            <field name="tariff">tarifa_2</field>
+            <field name="sequence">10</field>
+            <field name="up_to_ut">2000</field>
+            <field name="rate">15</field>
+            <field name="subtract_ut">0</field>
+        </record>
+        <record id="islr_bracket_t2_2" model="account.wh.islr.bracket">
+            <field name="tariff">tarifa_2</field>
+            <field name="sequence">20</field>
+            <field name="up_to_ut">3000</field>
+            <field name="rate">22</field>
+            <field name="subtract_ut">140</field>
+        </record>
+        <record id="islr_bracket_t2_3" model="account.wh.islr.bracket">
+            <field name="tariff">tarifa_2</field>
+            <field name="sequence">30</field>
+            <field name="up_to_ut">0</field>
+            <field name="rate">34</field>
+            <field name="subtract_ut">500</field>
+        </record>
+    </data>
+</odoo>

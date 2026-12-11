@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_account_retention" model="ir.actions.report">
+        <field name="name">Withholding Receipt</field>
+        <field name="model">account.retention</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">l10n_ve_dmp.report_account_retention</field>
+        <field name="print_report_name">'Comprobante_%s_%s' % (object.type_retention.upper(), object.display_name)</field>
+        <field name="binding_model_id" ref="model_account_retention"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_account_retention_document">
+        <t t-call="web.external_layout">
+            <t t-set="is_supplier" t-value="o.retention_scope == 'supplier'"/>
+            <!-- Receipts issued by the company: the company is the agent. Receipts received: the customer is. -->
+            <t t-set="agent" t-value="o.company_id.partner_id if is_supplier else o.partner_id"/>
+            <t t-set="withheld" t-value="o.partner_id if is_supplier else o.company_id.partner_id"/>
+            <t t-set="lines" t-value="o._get_report_lines()"/>
+            <t t-set="amount_options" t-value="{'widget': 'float', 'precision': 2}"/>
+            <div class="page" style="font-size: 10px;">
+                <h5 class="text-center mb-0">
+                    <t t-if="o.type_retention == 'iva'">COMPROBANTE DE RETENCIÓN DEL IMPUESTO AL VALOR AGREGADO</t>
+                    <t t-elif="o.type_retention == 'islr'">COMPROBANTE DE RETENCIÓN DEL IMPUESTO SOBRE LA RENTA</t>
+                    <t t-else="">COMPROBANTE DE RETENCIÓN DE IMPUESTO MUNICIPAL</t>
+                </h5>
+                <p class="text-center mb-2" style="font-size: 8px;">
+                    <!-- SNAT/2025/000054 applies since 01/08/2025; earlier receipts were issued under SNAT/2015/0049 -->
+                    <t t-if="o.type_retention == 'iva' and str(o.date_emision) &gt;= '2025-08-01'">Providencia Administrativa SNAT/2025/000054</t>
+                    <t t-elif="o.type_retention == 'iva'">Providencia Administrativa SNAT/2015/0049</t>
+                    <t t-elif="o.type_retention == 'islr'">Decreto N° 1.808, Reglamento Parcial de la Ley de ISLR en materia de retenciones</t>
+                    <t t-else="">Ordenanza municipal de impuesto sobre actividades económicas</t>
+                </p>
+
+                <table class="table table-sm table-bordered mb-2">
+                    <tr>
+                        <td style="width: 34%;"><strong>N° de comprobante:</strong><br/>
+                            <span t-out="o._get_receipt_number()"/></td>
+                        <td style="width: 33%;"><strong>Fecha de emisión:</strong><br/>
+                            <span t-out="o.date_emision" t-options="{'widget': 'date'}"/></td>
+                        <td><strong>Período fiscal:</strong><br/>
+                            Año <span t-out="o.date_emision.year"/> / Mes <span t-out="'%02d' % o.date_emision.month"/></td>
+                    </tr>
+                    <!-- Art. 16: the receipt states the date it is delivered to the vendor -->
+                    <tr t-if="is_supplier">
+                        <td colspan="3"><strong>Fecha de entrega:</strong>
+                            <span t-if="o.date_delivery" t-out="o.date_delivery" t-options="{'widget': 'date'}"/>
+                            <span t-else="">____/____/________</span></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2"><strong>Nombre o razón social del agente de retención:</strong><br/>
+                            <span t-out="agent.name"/></td>
+                        <td><strong>RIF del agente de retención:</strong><br/>
+                            <span t-out="agent._get_rif()"/></td>
+                    </tr>
+                    <tr>
+                        <td colspan="3"><strong>Dirección fiscal del agente de retención:</strong><br/>
+                            <span t-out="agent._get_fiscal_address()"/></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2"><strong>Nombre o razón social del sujeto retenido:</strong><br/>
+                            <span t-out="withheld.name"/></td>
+                        <td><strong>RIF del sujeto retenido:</strong><br/>
+                            <span t-out="withheld._get_rif()"/></td>
+                    </tr>
+                    <tr>
+                        <td colspan="3"><strong>Dirección fiscal del sujeto retenido:</strong><br/>
+                            <span t-out="withheld._get_fiscal_address()"/></td>
+                    </tr>
+                    <!-- The license the withheld party has in the company of the receipt -->
+                    <t t-set="license" t-value="withheld.with_company(o.company_id).licencia_municipal"/>
+                    <tr t-if="o.type_retention == 'municipal' and license">
+                        <td colspan="3"><strong>Licencia de actividades económicas del sujeto retenido:</strong>
+                            <span t-out="license"/></td>
+                    </tr>
+                </table>
+
+                <table class="table table-sm table-bordered" style="font-size: 8px;">
+                    <thead style="background-color: #e9ecef;">
+                        <tr class="text-center align-middle">
+                            <th>N° Op.</th>
+                            <th>Fecha factura</th>
+                            <th>N° factura</th>
+                            <th>N° control</th>
+                            <t t-if="o.type_retention == 'iva'">
+                                <th>N° nota de débito</th>
+                                <th>N° nota de crédito</th>
+                                <th>Tipo de transacción</th>
+                                <th>N° factura afectada</th>
+                                <th>Total con IVA</th>
+                                <th>Sin derecho a crédito</th>
+                                <th>Base imponible</th>
+                                <th>% Alícuota</th>
+                                <th>Impuesto IVA</th>
+                                <th>% Retención</th>
+                                <th>IVA retenido</th>
+                            </t>
+                            <t t-elif="o.type_retention == 'islr'">
+                                <th>Código</th>
+                                <th>Concepto de retención</th>
+                                <th>Monto total del documento</th>
+                                <th>Base imponible</th>
+                                <th>% Base</th>
+                                <th>% Retención</th>
+                                <th>Sustraendo</th>
+                                <th>ISLR retenido</th>
+                            </t>
+                            <t t-else="">
+                                <th>Actividad / concepto</th>
+                                <th>Monto total del documento</th>
+                                <th>Base imponible</th>
+                                <th>% Retención</th>
+                                <th>Monto retenido</th>
+                            </t>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="lines" t-as="line">
+                            <td class="text-center" t-out="line_index + 1"/>
+                            <td class="text-nowrap"><span t-out="line['date']" t-options="{'widget': 'date'}"/></td>
+                            <td class="text-nowrap" t-out="'' if line['is_credit_note'] or line['is_debit_note'] else line['document_number']"/>
+                            <td class="text-nowrap" t-out="line['control_number']"/>
+                            <t t-if="o.type_retention == 'iva'">
+                                <td t-out="line['document_number'] if line['is_debit_note'] else ''"/>
+                                <td t-out="line['document_number'] if line['is_credit_note'] else ''"/>
+                                <td class="text-center" t-out="line['transaction_type']"/>
+                                <td t-out="line['affected_invoice']"/>
+                                <td class="text-end"><span t-if="line['invoice_total']" t-out="line['invoice_total']" t-options="amount_options"/></td>
+                                <td class="text-end"><span t-if="line['exempt_amount']" t-out="line['exempt_amount']" t-options="amount_options"/></td>
+                                <td class="text-end"><span t-out="line['base_amount']" t-options="amount_options"/></td>
+                                <td class="text-end"><span t-out="line['tax_rate']" t-options="amount_options"/></td>
+                                <td class="text-end"><span t-out="line['iva_amount']" t-options="amount_options"/></td>
+                                <td class="text-end"><span t-out="line['retention_rate']" t-options="amount_options"/></td>
+                                <td class="text-end"><span t-out="line['retention_amount']" t-options="amount_options"/></td>
+                            </t>
+                            <t t-elif="o.type_retention == 'islr'">
+                                <td class="text-center" t-out="line['concept_code']"/>
+                                <td t-out="line['concept']"/>
+                                <td class="text-end"><span t-if="line['invoice_total']" t-out="line['invoice_total']" t-options="amount_options"/></td>
+                                <td class="text-end"><span t-out="line['base_amount']" t-options="amount_options"/></td>
+                                <td class="text-end"><span t-out="line['base_percent']" t-options="amount_options"/></td>
+                                <td class="text-end"><span t-out="line['retention_rate']" t-options="amount_options"/></td>
+                                <td class="text-end"><span t-out="line['subtract_amount']" t-options="amount_options"/></td>
+                                <td class="text-end"><span t-out="line['retention_amount']" t-options="amount_options"/></td>
+                            </t>
+                            <t t-else="">
+                                <td t-out="line['concept']"/>
+                                <td class="text-end"><span t-if="line['invoice_total']" t-out="line['invoice_total']" t-options="amount_options"/></td>
+                                <td class="text-end"><span t-out="line['base_amount']" t-options="amount_options"/></td>
+                                <td class="text-end"><span t-out="line['retention_rate']" t-options="amount_options"/></td>
+                                <td class="text-end"><span t-out="line['retention_amount']" t-options="amount_options"/></td>
+                            </t>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr class="fw-bold">
+                            <td t-att-colspan="{'iva': 14, 'islr': 11}.get(o.type_retention, 8)" class="text-end">
+                                Total retenido (<span t-out="o.company_id.currency_id.name"/>)
+                            </td>
+                            <td class="text-end">
+                                <span t-out="o._get_company_total()" t-options="amount_options"/>
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+                <!-- Tarifa N° 2 (Decreto 1.808, art. 9, parágrafo primero): what the withholding was computed on -->
+                <t t-set="t2_lines" t-value="[line for line in lines if line['t2_bracket']]"/>
+                <table t-if="t2_lines" class="table table-sm table-bordered" style="font-size: 8px;">
+                    <thead style="background-color: #e9ecef;">
+                        <tr class="text-center">
+                            <th>Tarifa N° 2 - Concepto</th>
+                            <th>Neto pagado antes en el ejercicio</th>
+                            <th>Retenido antes en el ejercicio</th>
+                            <th>Tramo aplicado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="t2_lines" t-as="line">
+                            <td><span t-out="line['concept_code']"/> <span t-out="line['concept']"/></td>
+                            <td class="text-end"><span t-out="line['t2_accumulated_base']" t-options="amount_options"/>
+                                (<span t-out="line['t2_accumulated_ut']" t-options="amount_options"/> UT)</td>
+                            <td class="text-end"><span t-out="line['t2_withheld_before']" t-options="amount_options"/></td>
+                            <td class="text-center"><span t-out="line['t2_bracket']"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="row mt-5" style="font-size: 9px;">
+                    <div class="col-6 text-center">
+                        <div style="height: 60px;">
+                            <!-- A branch signs with the legal representative of its root company when it has none -->
+                            <t t-set="representative" t-value="o.company_id._l10n_ve_get_legal_representative_company()"/>
+                            <img t-if="is_supplier and representative.firma_representante"
+                                 t-att-src="image_data_uri(representative.firma_representante)" style="max-height: 60px;"/>
+                        </div>
+                        <div style="border-top: 1px solid #000; margin: 4px 30px 0 30px;"/>
+                        Firma y sello del agente de retención<br/>
+                        <t t-if="is_supplier and representative.representante_legal">
+                            <span t-out="representative.representante_legal"/>
+                            <t t-if="representative.representante_cedula"> - C.I. <span t-out="representative.representante_cedula"/></t>
+                        </t>
+                    </div>
+                    <div class="col-6 text-center">
+                        <div style="height: 60px;"/>
+                        <div style="border-top: 1px solid #000; margin: 4px 30px 0 30px;"/>
+                        Recibido por el sujeto retenido (firma, sello y fecha)
+                    </div>
+                </div>
+                <p t-if="o.state == 'cancel'" class="text-center text-danger fw-bold mt-3">COMPROBANTE ANULADO</p>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_account_retention">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="l10n_ve_dmp.report_account_retention_document" t-lang="o.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Providencia SNAT/2025/000048, Gaceta Oficial N° 43.140 del 02/06/2025 -->
+    <record id="account_wh_ut_2025_06_02" model="account.wh.ut">
+        <field name="date">2025-06-02</field>
+        <field name="amount">43.00</field>
+        <field name="name">Providencia SNAT/2025/000048 - G.O. N° 43.140</field>
+    </record>
+</odoo>

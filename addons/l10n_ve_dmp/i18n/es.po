@@ -1,0 +1,4464 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_ve_dmp
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-14 16:32+0000\n"
+"PO-Revision-Date: 2026-10-14 16:32+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__additional_rate
+msgid "% Additional"
+msgstr "% Adicional"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_account_retention_document
+msgid "% Alícuota"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_account_retention_document
+msgid "% Base"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__general_rate
+msgid "% General"
+msgstr "% General"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__import_rate
+msgid "% Import"
+msgstr "% Importación"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__reduced_rate
+msgid "% Reduced"
+msgstr "% Reducida"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_account_retention_document
+msgid "% Retención"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_partner__wh_iva_rate
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_users__wh_iva_rate
+msgid "% Retención de IVA"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_retention.py:0
+msgid ""
+"%(type)s withholding receipt %(number)s was deleted. It had been cancelled: "
+"%(reason)s"
+msgstr ""
+"Se eliminó el comprobante de retención de %(type)s %(number)s, que había "
+"sido anulado: %(reason)s"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_move.py:0
+msgid ""
+"'%s' is not configured as an IVA withholding agent (Withholdings tab of the "
+"contact)."
+msgstr ""
+"'%s' no está configurado como agente de retención de IVA (pestaña "
+"Retenciones del contacto)."
+
+#. module: l10n_ve_dmp
+#: model:ir.actions.report,print_report_name:l10n_ve_dmp.action_report_account_retention
+msgid "'Comprobante_%s_%s' % (object.type_retention.upper(), object.name)"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.actions.report,print_report_name:l10n_ve_dmp.action_report_ve_book
+msgid ""
+"('Libro_de_Ventas' if object.book_type == 'sale' else 'Libro_de_Compras') + "
+"'_%s_%s' % (object.date_from, object.date_to)"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_account_retention_document
+msgid "- C.I."
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_account_retention_document
+msgid "/ Mes"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_ve_book
+msgid ""
+"<br/>\n"
+"                                <strong>Dirección fiscal:</strong>"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_ve_book
+msgid ""
+"<br/>\n"
+"                                <strong>RIF:</strong>"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_ve_book
+msgid ""
+"<br/>\n"
+"                                Montos en"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_account_retention_document
+msgid "<strong>Dirección fiscal del agente de retención:</strong><br/>"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_account_retention_document
+msgid "<strong>Dirección fiscal del sujeto retenido:</strong><br/>"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_account_retention_document
+msgid "<strong>Fecha de emisión:</strong><br/>"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_account_retention_document
+msgid "<strong>Nombre o razón social del agente de retención:</strong><br/>"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_account_retention_document
+msgid "<strong>Nombre o razón social del sujeto retenido:</strong><br/>"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_account_retention_document
+msgid "<strong>N° de comprobante:</strong><br/>"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_account_retention_document
+msgid ""
+"<strong>Período fiscal:</strong><br/>\n"
+"                            Año"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_account_retention_document
+msgid "<strong>RIF del agente de retención:</strong><br/>"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_account_retention_document
+msgid "<strong>RIF del sujeto retenido:</strong><br/>"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+msgid "A cancelled book cannot be printed."
+msgstr "Un libro cancelado no se puede imprimir."
+
+#. module: l10n_ve_dmp
+#: model:ir.model,name:l10n_ve_dmp.model_account_chart_template
+msgid "Account Chart Template"
+msgstr "Plantilla de plan de cuentas"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention__date_accounting
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_retention__date_accounting
+msgid "Accounting Date"
+msgstr "Fecha contable"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book__message_needaction
+msgid "Action Needed"
+msgstr "Acción requerida"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_islr_concept__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_account_retention_document
+msgid "Actividad / concepto"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book__activity_ids
+msgid "Activities"
+msgstr "Actividades"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Decoración de Actividad de Excepción"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book__activity_state
+msgid "Activity State"
+msgstr "Estado de la actividad"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Icono de tipo de actividad"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_retention.py:0
+msgid "Add at least one withholding line before emitting the receipt."
+msgstr ""
+"Agregue al menos una línea de retención antes de emitir el comprobante."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+msgid "Adjustments to the tax credits of previous periods"
+msgstr "Ajustes a los créditos fiscales de períodos anteriores"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__affected_invoice
+msgid "Affected Invoice No."
+msgstr "N° factura afectada"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_ve_book__branch_detail
+msgid ""
+"After the consolidated book, the PDF and the Excel give one book per branch,"
+" with its own documents, totals and summary."
+msgstr ""
+"Después del libro consolidado, el PDF y el Excel incluyen un libro por "
+"sucursal, con sus propios documentos, totales y resumen."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_retention.py:0
+msgid "All invoices must belong to the selected partner."
+msgstr "Todas las facturas deben pertenecer al contacto seleccionado."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_municipal_rates__rate
+msgid "Alícuota %"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_wh_islr_rates__subtract
+msgid "Amount of Tax Units subtracted from the withholding (sustraendo)."
+msgstr ""
+"Cantidad de Unidades Tributarias que se resta de la retención (sustraendo)."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_ve_book__state__draft
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_ve_book_search
+msgid "Analysis"
+msgstr "Análisis"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/wizard/account_retention_cancel_wizard.py:0
+msgid "Anulación de %s"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_company__aplicar_sobre
+msgid "Aplicar sobre"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_ve_book_form
+msgid "Approve"
+msgstr "Aprobar"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_ve_book__state__approved
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_ve_book_search
+msgid "Approved"
+msgstr "Aprobado"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_wh_islr_concept_form
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_wh_islr_concept_search
+msgid "Archived"
+msgstr "Archivado"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book__message_attachment_count
+msgid "Attachment Count"
+msgstr "Número de archivos adjuntos"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_ve_book_form
+msgid "Back to Analysis"
+msgstr "Volver a análisis"
+
+#. module: l10n_ve_dmp
+#: model:account.report.column,name:l10n_ve_dmp.tax_report_ve_column_base
+msgid "Base"
+msgstr "Base imponible"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__additional_base
+msgid "Base Additional Rate"
+msgstr "Base imponible alícuota adicional"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_line__base_amount
+msgid "Base Amount"
+msgstr "Base imponible"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__general_base
+msgid "Base General Rate"
+msgstr "Base imponible alícuota general"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__reduced_base
+msgid "Base Reduced Rate"
+msgstr "Base imponible alícuota reducida"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_account_retention_document
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_ve_book
+msgid "Base imponible"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book__book_type
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__book_id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_retention__book_id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_summary__book_id
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_ve_book_search
+msgid "Book"
+msgstr "Libro"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__company_id
+msgid "Branch"
+msgstr "Sucursal"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__res_partner__contribuyente_seniat__formal
+msgid "CF - Contribuyente Formal"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.extra_partner_venezuela
+msgid "J123456784 / V12345678"
+msgstr "J123456784 / V12345678"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__res_partner__contribuyente_seniat__ordinario
+msgid "CO - Contribuyente Ordinario"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_ve_book_line__company_id
+msgid "Company of the document: the one of the book or one of its branches."
+msgstr "Compañía del documento: la del libro o una de sus sucursales."
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_account_retention_document
+msgid "COMPROBANTE ANULADO"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_account_retention_document
+msgid "COMPROBANTE DE RETENCIÓN DE IMPUESTO MUNICIPAL"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_account_retention_document
+msgid "COMPROBANTE DE RETENCIÓN DEL IMPUESTO AL VALOR AGREGADO"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_account_retention_document
+msgid "COMPROBANTE DE RETENCIÓN DEL IMPUESTO SOBRE LA RENTA"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_retention_form
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_retention_generate_wizard_form
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_ve_book_form
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_ve_seniat_file_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_retention.py:0
+msgid "Cancel Withholding Receipt"
+msgstr "Anular comprobante de retención"
+
+#. module: l10n_ve_dmp
+#: model:ir.model,name:l10n_ve_dmp.model_account_retention_cancel_wizard
+msgid "Cancel Withholding Receipt Wizard"
+msgstr "Asistente de anulación de comprobante de retención"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_retention_cancel_wizard
+msgid "Cancelar"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_ve_book__state__cancel
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_ve_book_search
+msgid "Canceled"
+msgstr "Cancelado"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention__cancellation_reason
+msgid "Cancellation Reason"
+msgstr "Motivo de anulación"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_retention__state__cancel
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_ve_book_retention__state__cancel
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_retention_search
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_retention_search_scoped
+msgid "Cancelled"
+msgstr "Anulado"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_move.py:0
+#: code:addons/l10n_ve_dmp/models/account_payment.py:0
+#: code:addons/l10n_ve_dmp/models/purchase_order.py:0
+#: code:addons/l10n_ve_dmp/models/sale_order.py:0
+msgid "Cedula/RIF faltante"
+msgstr "Cédula/RIF faltante"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.actions.act_window,help:l10n_ve_dmp.action_account_ve_book
+msgid ""
+"Choose the period, press Update Book to load its invoices and withholdings, "
+"and send it for approval."
+msgstr ""
+"Elija el período, presione Actualizar libro para cargar sus facturas y "
+"retenciones, y envíelo a aprobación."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__res_partner__filter_partner__customer
+msgid "Cliente"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_res_partner__filter_partner
+#: model:ir.model.fields,help:l10n_ve_dmp.field_res_users__filter_partner
+msgid ""
+"Cliente: solo se ofrece en ventas y facturas de cliente.\n"
+"Proveedor: solo se ofrece en compras y facturas de proveedor.\n"
+"Contacto: se ofrece en ambos."
+msgstr "Clasifica el contacto como cliente, proveedor o contacto."
+
+#. module: l10n_ve_dmp
+#: model:ir.model,name:l10n_ve_dmp.model_res_company
+msgid "Companies"
+msgstr "Compañías"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention__company_id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_line__company_id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book__company_id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_seniat_file__company_id
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_ve_book_search
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_islr_employee__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_municipal_rates__company_id
+msgid "Compañía"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_summary__name
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_islr_concept__name
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_islr_rates__concept_id
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_wh_islr_rates_search
+msgid "Concept"
+msgstr "Concepto"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_move_line__islr_concept_id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_product_product__islr_concept_id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_product_template__islr_concept_id
+msgid "Concepto ISLR"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_account_retention_document
+msgid "Concepto de retención"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_product_product__islr_concept_id
+#: model:ir.model.fields,help:l10n_ve_dmp.field_product_template__islr_concept_id
+msgid ""
+"Concepto de retención de ISLR que se propone en las líneas de factura de "
+"este producto."
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model,name:l10n_ve_dmp.model_account_wh_municipal_rates
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_partner__municipal_rate_id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_users__municipal_rate_id
+msgid "Conceptos de retención municipal"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_partner__islr_person_type
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_users__islr_person_type
+msgid "Condición ISLR"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_res_partner__islr_person_type
+#: model:ir.model.fields,help:l10n_ve_dmp.field_res_users__islr_person_type
+msgid ""
+"Condición jurídica y residencia fiscal (Decreto 1.808) con la que se busca la "
+"tarifa de retención de ISLR del contacto:\n"
+"PNRE / PNNR: persona natural residente / no residente.\n"
+"PJDO / PJND: persona jurídica domiciliada / no domiciliada."
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model,name:l10n_ve_dmp.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_retention_cancel_wizard
+msgid "Confirmar Cancelación"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_summary__confirmed_count
+msgid "Confirmed"
+msgstr "Confirmadas"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_generate_wizard__consolidated
+msgid "Consolidated Withholdings"
+msgstr "Retenciones consolidadas"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_move.py:0
+msgid ""
+"Consolidated withholdings require the same company, partner and document "
+"type."
+msgstr ""
+"Las retenciones consolidadas requieren la misma compañía, contacto y tipo de"
+" documento."
+
+#. module: l10n_ve_dmp
+#: model:ir.model,name:l10n_ve_dmp.model_res_partner
+msgid "Contact"
+msgstr "Contacto"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__res_partner__filter_partner__contact
+msgid "Contacto"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention__code
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_retention__code
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_retention_search
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_retention_search_scoped
+msgid "Control Code"
+msgstr "Número de control"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__control_number
+msgid "Control No."
+msgstr "N° de control"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_bank_statement_line__control_number
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_move__control_number
+msgid "Control Number"
+msgstr "Número de control"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_bank_statement_line__control_number
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_move__control_number
+msgid ""
+"Control number of the fiscal document (pre-printed form, fiscal printer or "
+"digital invoice)."
+msgstr ""
+"Número de control del documento fiscal (forma libre, máquina fiscal o "
+"factura digital)."
+
+#. module: l10n_ve_dmp
+#: model:ir.model,name:l10n_ve_dmp.model_res_country_state
+msgid "Country state"
+msgstr "Estado"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.actions.act_window,help:l10n_ve_dmp.action_account_ve_book
+msgid "Create a purchase or sales book"
+msgstr "Cree un libro de compras o de ventas"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_retention_generate_wizard__consolidated
+msgid "Create one receipt per withholding type for all selected invoices."
+msgstr ""
+"Crea un solo comprobante por tipo de retención para todas las facturas "
+"seleccionadas."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention__create_uid
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_cancel_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_generate_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_line__create_uid
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book__create_uid
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__create_uid
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_retention__create_uid
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_summary__create_uid
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_seniat_file__create_uid
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_islr_concept__create_uid
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_islr_rates__create_uid
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_municipal_rates__create_uid
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_ut__create_uid
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_country_state_municipality__create_uid
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_country_state_municipality_parish__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention__create_date
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_cancel_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_generate_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_line__create_date
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book__create_date
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__create_date
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_retention__create_date
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_summary__create_date
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_seniat_file__create_date
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_islr_concept__create_date
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_islr_rates__create_date
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_municipal_rates__create_date
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_ut__create_date
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_country_state_municipality__create_date
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_country_state_municipality_parish__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_ve_book_line__document_type__credit_note
+msgid "Credit Note"
+msgstr "Nota de crédito"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__credit_note_number
+msgid "Credit Note No."
+msgstr "N° nota de crédito"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention__currency_id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_line__currency_id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book__currency_id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__currency_id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_retention__currency_id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_summary__currency_id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_islr_employee__currency_id
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: l10n_ve_dmp
+#: model:ir.actions.act_window,name:l10n_ve_dmp.action_account_retention_customer_islr
+msgid "Customer ISLR Withholdings"
+msgstr "Retenciones ISLR de clientes"
+
+#. module: l10n_ve_dmp
+#: model:ir.actions.act_window,name:l10n_ve_dmp.action_account_retention_customer_iva
+msgid "Customer IVA Withholdings"
+msgstr "Retenciones IVA de clientes"
+
+#. module: l10n_ve_dmp
+#: model:ir.actions.act_window,name:l10n_ve_dmp.action_account_retention_customer_municipal
+msgid "Customer Municipal Withholdings"
+msgstr "Retenciones municipales de clientes"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_company__representante_cedula
+msgid "Cédula Representante Legal"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_municipal_rates__code
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_country_state_municipality__code
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_country_state_municipality_parish__code
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_account_retention_document
+msgid "Código"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_res_country_state_municipality_parish__code
+msgid "Código de la parroquia en máximo tres caracteres."
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_res_country_state_municipality__code
+msgid "Código del municipio en máximo tres caracteres."
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_bank_statement_line__z_report_number
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_move__z_report_number
+msgid ""
+"Daily Z report of the fiscal printer that issued the invoice. Fiscal printer"
+" modules can fill it."
+msgstr ""
+"Reporte Z diario de la máquina fiscal que emitió la factura. Los módulos de "
+"máquina fiscal pueden llenarlo."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_retention.py:0
+msgid ""
+"Debe configurar el Diario para la retención de %s en la pestaña "
+"Localización Venezuela de la compañía."
+msgstr ""
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_retention.py:0
+msgid ""
+"Debe indicar la cuenta de retención de %s en el contacto (pestaña "
+"Retenciones) o en la compañía (pestaña Localización Venezuela)."
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_ve_book_line__document_type__debit_note
+msgid "Debit Note"
+msgstr "Nota de débito"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__debit_note_number
+msgid "Debit Note No."
+msgstr "N° nota de débito"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_account_retention_document
+msgid ""
+"Decreto N° 1.808, Reglamento Parcial de la Ley de ISLR en materia de "
+"retenciones"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_municipal_rates__description
+msgid "Descripción"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_line__note
+msgid "Description"
+msgstr "Descripción"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_ve_book
+msgid "Desde"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book__branch_detail
+msgid "Detail by Branch"
+msgstr "Detalle por sucursal"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_company__journal_islr_purchase_id
+msgid "Diario Retención ISLR Compra"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_company__journal_islr_sale_id
+msgid "Diario Retención ISLR Venta"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_company__journal_vat_purchase_id
+msgid "Diario Retención Iva Compra"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_company__journal_vat_sale_id
+msgid "Diario Retención Iva Venta"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_company__journal_muni_purchase_id
+msgid "Diario de Compras Municipal"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_company__journal_muni_sale_id
+msgid "Diario de Ventas Municipal"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_res_company__journal_muni_purchase_id
+msgid "Diario para la retención municipal de compras"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_res_company__journal_muni_sale_id
+msgid "Diario para la retención municipal de ventas"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_chart_template__display_name
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_move__display_name
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_payment__display_name
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention__display_name
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_cancel_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_generate_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_line__display_name
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_tax__display_name
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book__display_name
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__display_name
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_retention__display_name
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_summary__display_name
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_seniat_file__display_name
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_islr_concept__display_name
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_islr_rates__display_name
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_municipal_rates__display_name
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_ut__display_name
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_ir_ui_menu__display_name
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_product_template__display_name
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_purchase_order__display_name
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_report_l10n_ve_dmp_report_ve_book__display_name
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_company__display_name
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_country_state__display_name
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_country_state_municipality__display_name
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_country_state_municipality_parish__display_name
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_partner__display_name
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_sale_order__display_name
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_ve_filter_partner_mixin__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__move_id
+msgid "Document"
+msgstr "Documento"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__date
+msgid "Document Date"
+msgstr "Fecha del documento"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention__type
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__document_type
+msgid "Document Type"
+msgstr "Tipo de documento"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_ve_book_line__retention_only
+msgid ""
+"Document of an earlier period listed only for its IVA withholding receipt of"
+" this period."
+msgstr ""
+"Documento de un período anterior que aparece solo por su comprobante de "
+"retención de IVA de este período."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_ve_book_summary__section__document
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_ve_book_form
+msgid "Documents"
+msgstr "Documentos"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book__summary_document_ids
+msgid "Documents Summary"
+msgstr "Resumen de documentos"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_retention__state__draft
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_ve_book_retention__state__draft
+#: code:addons/l10n_ve_dmp/models/account_retention.py:0
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_retention_search
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_retention_search_scoped
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_retention.py:0
+msgid "Draft (* %s)"
+msgstr "Borrador (* %s)"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_retention_form
+msgid "e.g. 20261000000001"
+msgstr "ej. 20261000000001"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_move.py:0
+msgid ""
+"El concepto de ISLR '%(concept)s' no tiene tarifa para %(person_type)s."
+msgstr ""
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_move.py:0
+msgid "El contacto '%s' está exento de retención de ISLR."
+msgstr ""
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_move.py:0
+#: code:addons/l10n_ve_dmp/models/account_payment.py:0
+#: code:addons/l10n_ve_dmp/models/purchase_order.py:0
+#: code:addons/l10n_ve_dmp/models/sale_order.py:0
+msgid "El contacto '%s' no tiene cedula/RIF configurado."
+msgstr "El contacto '%s' no tiene cédula/RIF configurado."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_retention.py:0
+msgid "El contacto no tiene configurada una cuenta cobrable/pagable."
+msgstr ""
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_retention.py:0
+msgid "El monto total a retener debe ser mayor a cero."
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention__date_emision
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_retention__date_emision
+msgid "Emission Date"
+msgstr "Fecha de emisión"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_retention_form
+#: model:ir.actions.server,name:l10n_ve_dmp.action_server_account_retention_emit
+msgid "Emit"
+msgstr "Emitir"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_retention__state__emitted
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_ve_book_retention__state__emitted
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_retention_search
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_retention_search_scoped
+msgid "Emitted"
+msgstr "Emitido"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_retention.py:0
+msgid "Emitted withholding receipts cannot be deleted; cancel them first."
+msgstr ""
+"Los comprobantes de retención emitidos no se pueden eliminar; anúlelos "
+"primero."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_country_state_municipality__state_id
+msgid "Estado"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:account.report.line,name:l10n_ve_dmp.tax_report_ve_line_excess
+msgid "Excess tax credits for the next period"
+msgstr "Excedente de créditos fiscales para el período siguiente"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_bank_statement_line__exclude_from_book
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_move__exclude_from_book
+msgid "Exclude from the Book?"
+msgstr "¿Deseas excluir del libro?"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_summary__exempt_amount
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_tax_group__l10n_ve_tax_type__exempt
+msgid "Exempt"
+msgstr "Exento"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_ve_book_form
+msgid "Export Excel"
+msgstr "Exportar Excel"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__export_form
+msgid "Export Form No."
+msgstr "N° planilla de exportación"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_bank_statement_line__export_form_number
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_move__export_form_number
+msgid "Export Form Number"
+msgstr "N° planilla de exportación"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__export
+msgid "Export Sales"
+msgstr "Ventas de exportación"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:account.report.line,name:l10n_ve_dmp.tax_report_ve_line_s_exp
+msgid "Export sales"
+msgstr "Ventas de exportación"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_account_retention_document
+msgid "Fecha factura"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book__file_data
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_seniat_file__file_data
+msgid "File"
+msgstr "Archivo"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book__file_name
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_seniat_file__file_name
+msgid "File Name"
+msgstr "Nombre del archivo"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_seniat_file__file_type
+msgid "File Type"
+msgstr "Tipo de archivo"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_company__firma_representante
+msgid "Firma Representante Legal"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_account_retention_document
+msgid "Firma y sello del agente de retención<br/>"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_ve_seniat_file__fortnight__1
+msgid "First (days 1 to 15)"
+msgstr "Primera (días 1 al 15)"
+
+#. module: l10n_ve_dmp
+#: model:ir.model,name:l10n_ve_dmp.model_account_ve_book
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_ve_book_form
+msgid "Fiscal Book"
+msgstr "Libro de compras / ventas"
+
+#. module: l10n_ve_dmp
+#: model:ir.model,name:l10n_ve_dmp.model_account_ve_book_line
+msgid "Fiscal Book Line"
+msgstr "Línea de libro fiscal"
+
+#. module: l10n_ve_dmp
+#: model:ir.model,name:l10n_ve_dmp.model_account_ve_book_summary
+msgid "Fiscal Book Summary"
+msgstr "Resumen de libro fiscal"
+
+#. module: l10n_ve_dmp
+#: model:ir.model,name:l10n_ve_dmp.model_account_ve_book_retention
+msgid "Fiscal Book Withholding"
+msgstr "Retención de libro fiscal"
+
+#. module: l10n_ve_dmp
+#: model:ir.actions.act_window,name:l10n_ve_dmp.action_account_ve_book
+#: model:ir.ui.menu,name:l10n_ve_dmp.menu_account_ve_book
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_ve_book_list
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_ve_book_search
+msgid "Fiscal Books"
+msgstr "Libros Fiscales"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_tax__l10n_ve_tax_type
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_tax_group__l10n_ve_tax_type
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.account_tax_group_view_search_venezuela
+msgid "Fiscal Classification"
+msgstr "Clasificación fiscal"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book__line_ids
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_ve_book_form
+msgid "Fiscal Invoices"
+msgstr "Facturas Fiscales"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book__message_follower_ids
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguidores (Contactos)"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_ve_book__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Icono de Font Awesome p. ej. fa-tasks"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_seniat_file__fortnight
+msgid "Fortnight"
+msgstr "Quincena"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_summary__document_count
+msgid "Found"
+msgstr "Encontradas"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book__date_from
+msgid "From"
+msgstr "Desde"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_wh_ut__name
+msgid "Gaceta Oficial and Providencia that set the value."
+msgstr "Gaceta Oficial y Providencia que fijan el valor."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_tax_group__l10n_ve_tax_type__additional
+msgid "General + Additional Rate"
+msgstr "Alícuota general + adicional"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_tax_group__l10n_ve_tax_type__general
+msgid "General Rate"
+msgstr "Alícuota general"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_move_form_igtf
+msgid "Generar Retencion ISLR"
+msgstr "Generar retención ISLR"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_move_form_igtf
+msgid "Generar Retencion IVA"
+msgstr "Generar retención IVA"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_move_form_igtf
+msgid "Generar Retencion Municipal"
+msgstr "Generar retención municipal"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_retention_generate_wizard_form
+msgid "Generate"
+msgstr "Generar"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_ve_seniat_file_form
+msgid "Generate File"
+msgstr "Generar archivo"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_move_form_igtf
+msgid "Generate ISLR Withholding"
+msgstr "Generar retención de ISLR"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_move_form_igtf
+msgid "Generate IVA Withholding"
+msgstr "Generar retención de IVA"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_move_form_igtf
+msgid "Generate Municipal Withholding"
+msgstr "Generar retención municipal"
+
+#. module: l10n_ve_dmp
+#: model:ir.model,name:l10n_ve_dmp.model_account_retention_generate_wizard
+msgid "Generate Withholding Receipts"
+msgstr "Generar comprobantes de retención"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_move.py:0
+#: model:ir.actions.act_window,name:l10n_ve_dmp.action_account_retention_generate_wizard
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_retention_generate_wizard_form
+msgid "Generate Withholdings"
+msgstr "Generar retenciones"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book__has_branches
+msgid "Has Branches"
+msgstr "Tiene sucursales"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book__has_message
+msgid "Has Message"
+msgstr "Tiene un mensaje"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_chart_template__id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_move__id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_move_line__id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_payment__id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention__id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_cancel_wizard__id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_generate_wizard__id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_line__id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_tax__id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book__id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_retention__id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_summary__id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_seniat_file__id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_islr_concept__id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_islr_rates__id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_municipal_rates__id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_ut__id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_ir_ui_menu__id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_product_template__id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_purchase_order__id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_report_l10n_ve_dmp_report_ve_book__id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_company__id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_country_state__id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_country_state_municipality__id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_country_state_municipality_parish__id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_partner__id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_sale_order__id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_ve_filter_partner_mixin__id
+msgid "ID"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__import_additional_base
+msgid "Import Base Additional Rate"
+msgstr "Base imponible importación alícuota adicional"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__import_general_base
+msgid "Import Base General Rate"
+msgstr "Base imponible importación alícuota general"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__import_reduced_base
+msgid "Import Base Reduced Rate"
+msgstr "Base imponible importación alícuota reducida"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__import_additional_tax
+msgid "Import IVA Additional Rate"
+msgstr "IVA importación alícuota adicional"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__import_general_tax
+msgid "Import IVA General Rate"
+msgstr "IVA importación alícuota general"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__import_reduced_tax
+msgid "Import IVA Reduced Rate"
+msgstr "IVA importación alícuota reducida"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+msgid "Import Purchases"
+msgstr "Compras de importaciones"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:account.report.line,name:l10n_ve_dmp.tax_report_ve_line_p_imp_exe
+msgid "Imports not taxed and/or without right to tax credit"
+msgstr "Importaciones no gravadas y/o sin derecho a crédito fiscal"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:account.report.line,name:l10n_ve_dmp.tax_report_ve_line_p_imp_add
+msgid "Imports taxed at the general plus additional rate"
+msgstr "Importaciones gravadas por alícuota general más adicional"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:account.report.line,name:l10n_ve_dmp.tax_report_ve_line_p_imp_gen
+msgid "Imports taxed at the general rate"
+msgstr "Importaciones gravadas por alícuota general"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:account.report.line,name:l10n_ve_dmp.tax_report_ve_line_p_imp_red
+msgid "Imports taxed at the reduced rate"
+msgstr "Importaciones gravadas por alícuota reducida"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__import_exempt
+msgid "Imports without Tax Credit"
+msgstr "Importaciones sin derecho a crédito fiscal"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+msgid "Internal Purchases"
+msgstr "Compras internas"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_generate_wizard__generate_islr
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_retention__type_retention__islr
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_tax__type_retention__islr
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_ve_book_retention__type_retention__islr
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_company_form_l10n_ve
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_retention_search
+msgid "ISLR"
+msgstr "ISLR"
+
+#. module: l10n_ve_dmp
+#: model:ir.actions.act_window,name:l10n_ve_dmp.action_account_wh_islr_concept
+#: model:ir.ui.menu,name:l10n_ve_dmp.menu_account_wh_islr_concept
+msgid "ISLR Concepts"
+msgstr "Conceptos ISLR"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_line__islr_rate_id
+msgid "ISLR Rate"
+msgstr "Tarifa ISLR"
+
+#. module: l10n_ve_dmp
+#: model:ir.actions.act_window,name:l10n_ve_dmp.action_account_wh_islr_rates
+#: model:ir.ui.menu,name:l10n_ve_dmp.menu_account_wh_islr_rates
+msgid "ISLR Rates"
+msgstr "Tarifas ISLR"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_bank_statement_line__islr_voucher_number
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_move__islr_voucher_number
+msgid "ISLR Receipt Number"
+msgstr "N° comprobante ISLR"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_bank_statement_line__islr_retention_amount
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_move__islr_retention_amount
+msgid "ISLR Withheld"
+msgstr "ISLR retenido"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_bank_statement_line__islr_retention_id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_move__islr_retention_id
+msgid "ISLR Withholding"
+msgstr "Retención ISLR"
+
+#. module: l10n_ve_dmp
+#: model:ir.model,name:l10n_ve_dmp.model_account_wh_islr_concept
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_wh_islr_concept_form
+msgid "ISLR Withholding Concept"
+msgstr "Concepto de retención ISLR"
+
+#. module: l10n_ve_dmp
+#: model:ir.model,name:l10n_ve_dmp.model_account_wh_islr_rates
+msgid "ISLR Withholding Rate"
+msgstr "Tarifa de retención ISLR"
+
+#. module: l10n_ve_dmp
+#: model:ir.ui.menu,name:l10n_ve_dmp.menu_account_retention_customer_islr
+#: model:ir.ui.menu,name:l10n_ve_dmp.menu_account_retention_supplier_islr
+msgid "ISLR Withholdings"
+msgstr "Retenciones ISLR"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_account_retention_document
+msgid "ISLR retenido"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+msgid "ISLR withholdings"
+msgstr "Retenciones de ISLR"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_ve_seniat_file__file_type__islr_xml
+msgid "ISLR withholdings (XML, monthly)"
+msgstr "Retenciones de ISLR (XML, mensual)"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_retention_line__base_percent
+msgid "ISLR: percentage of the base amount subject to withholding."
+msgstr "ISLR: porcentaje de la base imponible sujeto a retención."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_retention_line__subtract_amount
+msgid "ISLR: subtrahend (sustraendo) of the rate, converted from Tax Units."
+msgstr "ISLR: sustraendo de la tarifa, convertido desde Unidades Tributarias."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_generate_wizard__generate_iva
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_summary__tax_amount
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_retention__type_retention__iva
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_tax__type_retention__iva
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_ve_book_retention__type_retention__iva
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_company_form_l10n_ve
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_retention_search
+msgid "IVA"
+msgstr "IVA"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__additional_tax
+msgid "IVA Additional Rate"
+msgstr "IVA alícuota adicional"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_line__iva_amount
+msgid "IVA Amount"
+msgstr "Monto IVA"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__general_tax
+msgid "IVA General Rate"
+msgstr "IVA alícuota general"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_bank_statement_line__iva_voucher_number
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_move__iva_voucher_number
+msgid "IVA Receipt Number"
+msgstr "N° comprobante IVA"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__reduced_tax
+msgid "IVA Reduced Rate"
+msgstr "IVA alícuota reducida"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_bank_statement_line__iva_retention_amount
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_move__iva_retention_amount
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__wh_amount
+msgid "IVA Withheld"
+msgstr "IVA retenido"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+msgid "IVA Withheld (Buyer)"
+msgstr "IVA retenido (comprador)"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+msgid "IVA Withheld (Vendor)"
+msgstr "IVA retenido (vendedor)"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__wh_additional_amount
+msgid "IVA Withheld Additional Rate"
+msgstr "IVA retenido alícuota adicional"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+msgid "IVA Withheld by the Buyer"
+msgstr "IVA retenido por el comprador"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+msgid "IVA withheld from vendors"
+msgstr "IVA retenido a los proveedores"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__wh_general_amount
+msgid "IVA Withheld General Rate"
+msgstr "IVA retenido alícuota general"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__wh_reduced_amount
+msgid "IVA Withheld Reduced Rate"
+msgstr "IVA retenido alícuota reducida"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_bank_statement_line__iva_retention_id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_move__iva_retention_id
+msgid "IVA Withholding"
+msgstr "Retención IVA"
+
+#. module: l10n_ve_dmp
+#: model:ir.ui.menu,name:l10n_ve_dmp.menu_account_retention_customer_iva
+#: model:ir.ui.menu,name:l10n_ve_dmp.menu_account_retention_supplier_iva
+msgid "IVA Withholdings"
+msgstr "Retenciones IVA"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_account_retention_document
+msgid "IVA retenido"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+msgid "IVA withholdings"
+msgstr "Retenciones de IVA"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_ve_seniat_file__file_type__iva_txt
+msgid "IVA withholdings (TXT, fortnightly)"
+msgstr "Retenciones de IVA (TXT, quincenal)"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book__activity_exception_icon
+msgid "Icon"
+msgstr "Icono"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_ve_book__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Icono para indicar una actividad de excepción."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_ve_book__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si está marcada, hay nuevos mensajes que requieren su atención."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_ve_book__message_has_error
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_ve_book__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si está marcada, algunos mensajes tienen error de envío."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__import_base
+msgid "Import Base"
+msgstr "Base imponible importación"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__import_file
+msgid "Import File No."
+msgstr "N° expediente de importación"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_bank_statement_line__import_file_number
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_move__import_file_number
+msgid "Import File Number"
+msgstr "N° expediente de importación"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__import_form
+msgid "Import Form No."
+msgstr "N° planilla de importación"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_bank_statement_line__import_form_date
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_move__import_form_date
+msgid "Import Form Date"
+msgstr "Fecha de la planilla de importación"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_bank_statement_line__import_form_number
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_move__import_form_number
+msgid "Import Form Number"
+msgstr "N° planilla de importación"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__import_tax
+msgid "Import IVA"
+msgstr "IVA importación"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_move_form_igtf
+msgid "Importación (libro de compras)"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_account_retention_document
+msgid "Impuesto IVA"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_retention__type__in_contingence
+msgid "In contingence"
+msgstr "Contingencia de proveedor"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_retention__type__in_debit
+msgid "In debit"
+msgstr "Nota de débito de proveedor"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_retention__type__in_invoice
+msgid "In invoice"
+msgstr "Factura de proveedor"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_retention__type__in_refund
+msgid "In refund"
+msgstr "Nota de crédito de proveedor"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_retention_cancel_wizard
+msgid "Indique la razón por la cual se cancela la retención..."
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_res_partner__wh_iva_agent
+#: model:ir.model.fields,help:l10n_ve_dmp.field_res_users__wh_iva_agent
+msgid ""
+"Indique si el contacto es agente de retención de IVA para la compañía en "
+"uso. Al marcarlo debe indicar el % de retención de IVA."
+msgstr ""
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+msgid "Input Tax"
+msgstr "Crédito fiscal"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_retention_form
+msgid "Internal notes..."
+msgstr "Notas internas..."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:account.report.line,name:l10n_ve_dmp.tax_report_ve_line_p_exe
+msgid "Internal purchases not taxed and/or without right to tax credit"
+msgstr "Compras internas no gravadas y/o sin derecho a crédito fiscal"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:account.report.line,name:l10n_ve_dmp.tax_report_ve_line_p_add
+msgid "Internal purchases taxed at the general plus additional rate"
+msgstr "Compras internas gravadas por alícuota general más alícuota adicional"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:account.report.line,name:l10n_ve_dmp.tax_report_ve_line_p_gen
+msgid "Internal purchases taxed at the general rate"
+msgstr "Compras internas gravadas por alícuota general"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:account.report.line,name:l10n_ve_dmp.tax_report_ve_line_p_red
+msgid "Internal purchases taxed at the reduced rate"
+msgstr "Compras internas gravadas por alícuota reducida"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:account.report.line,name:l10n_ve_dmp.tax_report_ve_line_s_exe
+msgid "Internal sales not taxed (exempt / exonerated)"
+msgstr "Ventas internas no gravadas (exentas / exoneradas)"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:account.report.line,name:l10n_ve_dmp.tax_report_ve_line_s_add
+msgid "Internal sales taxed at the general plus additional rate"
+msgstr "Ventas internas gravadas por alícuota general más alícuota adicional"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:account.report.line,name:l10n_ve_dmp.tax_report_ve_line_s_gen
+msgid "Internal sales taxed at the general rate"
+msgstr "Ventas internas gravadas por alícuota general"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:account.report.line,name:l10n_ve_dmp.tax_report_ve_line_s_red
+msgid "Internal sales taxed at the reduced rate"
+msgstr "Ventas internas gravadas por alícuota reducida"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_line__invoice_id
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_ve_book_line__document_type__invoice
+msgid "Invoice"
+msgstr "Factura"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__invoice_number
+msgid "Invoice No."
+msgstr "N° de factura"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention__invoices_ids
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_retention__invoice_numbers
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_retention_form
+msgid "Invoices"
+msgstr "Facturas"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book__message_is_follower
+msgid "Is Follower"
+msgstr "Es un seguidor"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+msgid "Issued credit notes"
+msgstr "Notas de crédito emitidas"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+msgid "Issued debit notes"
+msgstr "Notas de débito emitidas"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+msgid "Issued invoices"
+msgstr "Facturas emitidas"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention__journal_id
+msgid "Journal"
+msgstr "Diario"
+
+#. module: l10n_ve_dmp
+#: model:ir.model,name:l10n_ve_dmp.model_account_move
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention__move_id
+msgid "Journal Entry"
+msgstr "Asiento contable"
+
+#. module: l10n_ve_dmp
+#: model:ir.model,name:l10n_ve_dmp.model_account_move_line
+msgid "Journal Item"
+msgstr "Apunte contable"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/res_partner.py:0
+msgid "La cedula/RIF '%s' ya esta asignada al contacto '%s'."
+msgstr "La cédula/RIF '%s' ya está asignada al contacto '%s'."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book__last_update
+msgid "Last Update"
+msgstr "Última actualización"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention__write_uid
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_cancel_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_generate_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_line__write_uid
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book__write_uid
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__write_uid
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_retention__write_uid
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_summary__write_uid
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_seniat_file__write_uid
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_islr_concept__write_uid
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_islr_rates__write_uid
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_municipal_rates__write_uid
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_ut__write_uid
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_country_state_municipality__write_uid
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_country_state_municipality_parish__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention__write_date
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_cancel_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_generate_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_line__write_date
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book__write_date
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__write_date
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_retention__write_date
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_summary__write_date
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_seniat_file__write_date
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_islr_concept__write_date
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_islr_rates__write_date
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_municipal_rates__write_date
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_ut__write_date
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_country_state_municipality__write_date
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_country_state_municipality_parish__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_ut__name
+msgid "Legal Reference"
+msgstr "Referencia legal"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_company_form_l10n_ve
+msgid "Legal representative"
+msgstr "Representante legal"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_partner__licencia_municipal
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_users__licencia_municipal
+msgid "Licencia Municipal"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model,name:l10n_ve_dmp.model_ir_ui_menu
+msgid "Menu"
+msgstr "Menú"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book__message_has_error
+msgid "Message Delivery error"
+msgstr "Error de envío de mensaje"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book__message_ids
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: l10n_ve_dmp
+#: model:ir.model,name:l10n_ve_dmp.model_res_country_state_municipality
+msgid "Minicipios"
+msgstr "Municipios"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_islr_rates__minimum
+msgid "Minimum (UT)"
+msgstr "Monto mínimo (UT)"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_seniat_file__month
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_wh_islr_employee_search
+msgid "Month"
+msgstr "Mes"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_account_retention_document
+msgid "Monto retenido"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__res_company__aplicar_sobre__amount_untaxed
+msgid "Monto sin impuesto"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__res_company__aplicar_sobre__amount_total
+msgid "Monto total"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_account_retention_document
+msgid "Monto total del documento"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_generate_wizard__generate_municipal
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_retention__type_retention__municipal
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_tax__type_retention__municipal
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_ve_book_retention__type_retention__municipal
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_company_form_l10n_ve
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_retention_search
+msgid "Municipal"
+msgstr "Municipal"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_line__municipal_concept_id
+msgid "Municipal Concept"
+msgstr "Concepto municipal"
+
+#. module: l10n_ve_dmp
+#: model:ir.actions.act_window,name:l10n_ve_dmp.action_account_wh_municipal_rates
+#: model:ir.ui.menu,name:l10n_ve_dmp.menu_account_wh_municipal_rates
+msgid "Municipal Concepts"
+msgstr "Conceptos municipales"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_bank_statement_line__municipal_voucher_number
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_move__municipal_voucher_number
+msgid "Municipal Receipt Number"
+msgstr "N° comprobante municipal"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_bank_statement_line__municipal_retention_amount
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_move__municipal_retention_amount
+msgid "Municipal Withheld"
+msgstr "Retención municipal"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_bank_statement_line__municipal_retention_id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_move__municipal_retention_id
+msgid "Municipal Withholding"
+msgstr "Retención municipal"
+
+#. module: l10n_ve_dmp
+#: model:ir.ui.menu,name:l10n_ve_dmp.menu_account_retention_customer_municipal
+#: model:ir.ui.menu,name:l10n_ve_dmp.menu_account_retention_supplier_municipal
+msgid "Municipal Withholdings"
+msgstr "Retenciones Municipales"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_retention_line__municipal_concept_id
+msgid "Municipal activity concept; its rate becomes the withholding rate."
+msgstr ""
+"Concepto de actividad municipal; su alícuota se usa como tasa de retención."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+msgid "Municipal withholdings"
+msgstr "Retenciones municipales"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_partner__muni_account
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_users__muni_account
+msgid "Municipality Account"
+msgstr "Cuenta municipal"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_country_state_municipality__name
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_country_state_municipality_parish__municipality_id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_partner__municipality_id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_users__municipality_id
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.extra_partner_venezuela
+msgid "Municipio"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_country_state__municipality_id
+msgid "Municipios en este estado"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Fecha límite de mi actividad"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_move_form_igtf
+msgid "Máquina fiscal y exportación (libro de ventas)"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__partner_name
+msgid "Name or Company Name"
+msgstr "Nombre o razón social"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_islr_rates__nature
+msgid "Natural Person"
+msgstr "Persona natural"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Fecha límite de la siguiente actividad"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book__activity_summary
+msgid "Next Activity Summary"
+msgstr "Resumen de la siguiente actividad"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book__activity_type_id
+msgid "Next Activity Type"
+msgstr "Tipo de la siguiente actividad"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention__name_placeholder
+msgid "Next Number"
+msgstr "Próximo número"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_move.py:0
+msgid ""
+"No hay líneas sujetas a retención de ISLR: asigne un concepto de ISLR a los "
+"productos o líneas de la factura, o verifique que la base supere el monto "
+"mínimo de la tarifa."
+msgstr ""
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_wh_islr.py:0
+msgid ""
+"No hay un valor de Unidad Tributaria vigente al %s. Regístrelo en "
+"Facturación > Configuración > Retenciones Venezuela > Unidad Tributaria."
+msgstr ""
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/wizard/account_retention_cancel_wizard.py:0
+msgid "No withholding receipt selected to cancel."
+msgstr "No hay comprobante de retención seleccionado para anular."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_municipal_rates__name
+msgid "Nombre"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_res_country_state_municipality_parish__name
+msgid "Nombre de la parroquia"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_res_country_state_municipality__state_id
+msgid "Nombre del estado al que pertenece el municipio"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_res_country_state_municipality__name
+msgid "Nombre del municipio"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_res_country_state_municipality_parish__municipality_id
+msgid "Nombre del municipio al que pertenece la parroquia"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__exempt
+msgid "Not Taxed / without Tax Credit"
+msgstr "No gravadas / sin derecho a crédito"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_tax_group__l10n_ve_tax_type__other
+msgid "Not VAT"
+msgstr "No es IVA"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention__note
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_retention_form
+msgid "Notes"
+msgstr "Notas"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention__name
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_retention_list
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_retention_search
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_retention_search_scoped
+msgid "Number"
+msgstr "Número"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Número de acciones"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book__message_has_error_counter
+msgid "Number of errors"
+msgstr "Número de errores"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_ve_book__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Número de mensajes que requieren una acción"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_ve_book__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Número de mensajes con error de envío"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_account_retention_document
+msgid "N° Op."
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_account_retention_document
+msgid "N° control"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_account_retention_document
+msgid "N° factura"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_account_retention_document
+msgid "N° factura afectada"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_account_retention_document
+msgid "N° nota de crédito"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_account_retention_document
+msgid "N° nota de débito"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__res_partner__contribuyente_seniat__ocasional
+msgid "OC - Contribuyente Ocasional"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+msgid "Only books in analysis can be sent for approval."
+msgstr "Solo los libros en análisis se pueden enviar a aprobación."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+msgid "Only books in analysis can be updated."
+msgstr "Solo los libros en análisis se pueden actualizar."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+msgid "Only books in analysis or cancelled can be deleted."
+msgstr "Solo se pueden eliminar libros en análisis o cancelados."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+msgid "Only books pending approval can be approved."
+msgstr "Solo se pueden aprobar libros en aprobación."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__sequence
+msgid "Op. No."
+msgstr "N° Op."
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_ve_book_form
+msgid "Open document"
+msgstr "Abrir documento"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_ve_book_form
+msgid "Open withholding receipt"
+msgstr "Abrir comprobante de retención"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_municipal_rates__ordenanza
+msgid "Ordenanza"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_account_retention_document
+msgid "Ordenanza municipal de impuesto sobre actividades económicas"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_retention__type__out_contingence
+msgid "Out contingence"
+msgstr "Contingencia de cliente"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_retention__type__out_debit
+msgid "Out debit"
+msgstr "Nota de débito de cliente"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_retention__type__out_invoice
+msgid "Out invoice"
+msgstr "Factura de cliente"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_retention__type__out_refund
+msgid "Out refund"
+msgstr "Nota de crédito de cliente"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+msgid "Output Tax"
+msgstr "Débito fiscal"
+
+#. module: l10n_ve_dmp
+#: model:account.report.line,name:l10n_ve_dmp.tax_report_ve_line_sales
+msgid "Output tax"
+msgstr "Débitos fiscales"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_wh_islr_rates__name__pjdo
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__res_partner__islr_person_type__pjdo
+msgid "PJDO - Persona Jurídica Domiciliada"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_wh_islr_rates__name__pjnd
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__res_partner__islr_person_type__pjnd
+msgid "PJND - Persona Jurídica No Domiciliada"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__res_partner__contribuyente_seniat__no_contribuyente
+msgid "PNC - Persona No Contribuyente (Consumidor Final)"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_wh_islr_rates__name__pnnr
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__res_partner__islr_person_type__pnnr
+msgid "PNNR - Persona Natural No Residente"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_wh_islr_rates__name__pnre
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__res_partner__islr_person_type__pnre
+msgid "PNRE - Persona Natural Residente"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__previous_period
+msgid "Previous Period Adjustment"
+msgstr "Ajuste de períodos anteriores"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+msgid "PURCHASE BOOK"
+msgstr "LIBRO DE COMPRAS"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+msgid "Purchase Book Summary"
+msgstr "Resumen de Libro de Compras"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_country_state_municipality_parish__name
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_partner__parish_id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_users__parish_id
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.extra_partner_venezuela
+msgid "Parroquia"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model,name:l10n_ve_dmp.model_res_country_state_municipality_parish
+msgid "Parroquias"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_country_state_municipality__parish_ids
+msgid "Parroquias en este municipio"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention__partner_id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_retention__partner_id
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_retention_search
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_retention_search_scoped
+msgid "Partner"
+msgstr "Contacto"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_bank_statement_line__partner_id_domain
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_move__partner_id_domain
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_purchase_order__partner_id_domain
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_sale_order__partner_id_domain
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_ve_filter_partner_mixin__partner_id_domain
+msgid "Partner Id Domain"
+msgstr "Dominio del contacto"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__person_type
+msgid "Partner Type"
+msgstr "Tipo de persona"
+
+#. module: l10n_ve_dmp
+#: model:ir.model,name:l10n_ve_dmp.model_ve_filter_partner_mixin
+msgid "Partner filter by customer / vendor classification"
+msgstr "Filtro de contactos por clasificación cliente / proveedor"
+
+#. module: l10n_ve_dmp
+#: model:ir.model,name:l10n_ve_dmp.model_account_payment
+msgid "Payments"
+msgstr "Pagos"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_ve_book__state__to_approve
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_ve_book_search
+msgid "Pending Approval"
+msgstr "En Aprobación"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_wh_islr_rates__base
+msgid "Percentage of the amount that is subject to withholding."
+msgstr "Porcentaje del monto que está sujeto a retención."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_islr_rates__name
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_wh_islr_rates_search
+msgid "Person Type"
+msgstr "Tipo de persona"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_partner__porc_reten_muni
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_users__porc_reten_muni
+msgid "Porcentaje de Retención Municipal"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__retention_only
+msgid "Previous Period Document"
+msgstr "Documento de período anterior"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_retention_form
+msgid "Print"
+msgstr "Imprimir"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_ve_book_form
+msgid "Print PDF"
+msgstr "Imprimir PDF"
+
+#. module: l10n_ve_dmp
+#: model:ir.model,name:l10n_ve_dmp.model_product_template
+msgid "Product"
+msgstr "Producto"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__res_partner__filter_partner__supplier
+msgid "Proveedor"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_account_retention_document
+msgid "Providencia Administrativa SNAT/2015/0049"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.actions.report,name:l10n_ve_dmp.action_report_ve_book
+msgid "Purchase / Sales Book"
+msgstr "Libro de compras / ventas"
+
+#. module: l10n_ve_dmp
+#: model:ir.model,name:l10n_ve_dmp.model_report_l10n_ve_dmp_report_ve_book
+msgid "Purchase / Sales Book Report"
+msgstr "Reporte de libro de compras / ventas"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_ve_book__book_type__purchase
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_ve_book_search
+msgid "Purchase Book"
+msgstr "Libro de compras"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_ve_book_line__previous_period
+msgid ""
+"Purchase document of an earlier period booked in this one: its tax credit is"
+" an adjustment of previous periods, listed in a table of its own."
+msgstr ""
+"Documento de compra de un período anterior registrado en este: su crédito "
+"fiscal es un ajuste de períodos anteriores y se lista en una tabla propia."
+
+#. module: l10n_ve_dmp
+#: model:ir.model,name:l10n_ve_dmp.model_purchase_order
+msgid "Purchase Order"
+msgstr "Orden de compra"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_company_form_l10n_ve
+msgid "Purchase account"
+msgstr "Cuenta de compras"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_company_form_l10n_ve
+msgid "Purchase journal"
+msgstr "Diario de compras"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+msgid "Purchase_Book"
+msgstr "Libro_de_Compras"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+msgid "Purchases without Tax Credit"
+msgstr "Compras sin derecho a crédito fiscal"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_tax_group__l10n_ve_tax_type__reduced
+msgid "Reduced Rate"
+msgstr "Alícuota reducida"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__rif
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_islr_employee__rif
+msgid "RIF"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_islr_concept__rate_ids
+msgid "Rates"
+msgstr "Tarifas"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_retention_cancel_wizard
+msgid "Razon de Cancelacion"
+msgstr "Motivo de anulación"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_cancel_wizard__reason
+msgid "Reason for Cancellation"
+msgstr "Motivo de anulación"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__wh_date
+msgid "Receipt Date"
+msgstr "Fecha del comprobante"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+msgid "Received credit notes"
+msgstr "Notas de crédito recibidas"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+msgid "Received debit notes"
+msgstr "Notas de débito recibidas"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+msgid "Received invoices"
+msgstr "Facturas recibidas"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_account_retention_document
+msgid "Recibido por el sujeto retenido (firma, sello y fecha)"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_company__representante_legal
+msgid "Representante Legal"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_islr_rates__residence
+msgid "Resident / Domiciled"
+msgstr "Residente / domiciliada"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book__activity_user_id
+msgid "Responsible User"
+msgstr "Usuario responsable"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.extra_partner_venezuela
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_invoice_tree_retention
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_move_form_igtf
+msgid "Retenciones"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_move_form_igtf
+msgid "Retenciones ISLR"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_move_form_igtf
+msgid "Retenciones IVA"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_move_form_igtf
+msgid "Retenciones Municipal"
+msgstr "Retenciones municipales"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_retention.py:0
+msgid "Retención %s - %s"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.extra_partner_venezuela
+msgid "Retención ISLR"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.extra_partner_venezuela
+msgid "Retención IVA"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_company__aplicar_retencion_municipal
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.extra_partner_venezuela
+msgid "Retención Municipal"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+msgid "SALES BOOK"
+msgstr "LIBRO DE VENTAS"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+msgid "Sales Book Summary"
+msgstr "Resumen de Libro de Ventas"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_summary__sdcf_amount
+msgid "SDCF"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:account.report.line,name:l10n_ve_dmp.tax_report_ve_line_result
+msgid "Self-assessment"
+msgstr "Autoliquidación"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_islr_rates__code
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_islr_employee__concept_code
+msgid "SENIAT Code"
+msgstr "Código SENIAT"
+
+#. module: l10n_ve_dmp
+#: model:ir.ui.menu,name:l10n_ve_dmp.menu_account_ve_seniat_file
+msgid "SENIAT Files (TXT / XML)"
+msgstr "Archivos SENIAT (TXT / XML)"
+
+#. module: l10n_ve_dmp
+#: model:ir.actions.act_window,name:l10n_ve_dmp.action_account_ve_seniat_file
+#: model:ir.model,name:l10n_ve_dmp.model_account_ve_seniat_file
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_ve_seniat_file_form
+msgid "SENIAT Withholding Files"
+msgstr "Archivos de retenciones SENIAT"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Error de envío del SMS"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__res_partner__contribuyente_seniat__especial
+msgid "SPE - Sujeto Pasivo Especial (Contribuyente Especial)"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_ve_book__book_type__sale
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_ve_book_search
+msgid "Sales Book"
+msgstr "Libro de ventas"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+msgid "Sales Not Taxed"
+msgstr "Ventas no gravadas"
+
+#. module: l10n_ve_dmp
+#: model:ir.model,name:l10n_ve_dmp.model_sale_order
+msgid "Sales Order"
+msgstr "Orden de venta"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_company_form_l10n_ve
+msgid "Sales account"
+msgstr "Cuenta de ventas"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_company_form_l10n_ve
+msgid "Sales journal"
+msgstr "Diario de ventas"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+msgid "Sales_Book"
+msgstr "Libro_de_Ventas"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_ve_seniat_file__fortnight__2
+msgid "Second (day 16 to end of month)"
+msgstr "Segunda (día 16 al fin de mes)"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_summary__section
+msgid "Section"
+msgstr "Sección"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_move.py:0
+msgid "Select at least one customer or vendor invoice."
+msgstr "Seleccione al menos una factura de cliente o de proveedor."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/wizard/account_retention_generate_wizard.py:0
+msgid "Select at least one invoice."
+msgstr "Seleccione al menos una factura."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/wizard/account_retention_generate_wizard.py:0
+msgid "Select at least one withholding type."
+msgstr "Seleccione al menos un tipo de retención."
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_ve_book_form
+msgid "Send for Approval"
+msgstr "Enviar a aprobación"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_line__sequence
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_summary__sequence
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_islr_bracket__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/wizard/account_ve_seniat_file.py:0
+msgid "Set the RIF of the company before generating SENIAT files."
+msgstr ""
+"Configure el RIF de la compañía antes de generar los archivos del SENIAT."
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_account_retention_document
+msgid "Sin derecho a crédito"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_move.py:0
+msgid "Some selected invoices already have a %s withholding receipt."
+msgstr ""
+"Algunas de las facturas seleccionadas ya tienen un comprobante de retención "
+"de %s."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention__state
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book__state
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_retention__state
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_ve_book_search
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_retention_search
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_retention_search_scoped
+msgid "Status"
+msgstr "Estado"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_ve_book__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Estado según las actividades\n"
+"Vencida: la fecha límite ya ha pasado\n"
+"Hoy: la fecha límite es hoy\n"
+"Planificada: actividades futuras."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_line__subtract_amount
+msgid "Subtrahend"
+msgstr "Sustraendo"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_islr_rates__subtract
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_islr_bracket__subtract_ut
+msgid "Subtrahend (UT)"
+msgstr "Sustraendo (UT)"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_ve_book_form
+msgid "Summary"
+msgstr "Resumen"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_account_retention_document
+msgid "Sustraendo"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model,name:l10n_ve_dmp.model_account_tax
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_line__tax_id
+msgid "Tax"
+msgstr "Impuesto"
+
+#. module: l10n_ve_dmp
+#: model:account.report.line,name:l10n_ve_dmp.tax_report_ve_line_purchases
+msgid "Tax credits"
+msgstr "Créditos fiscales"
+
+#. module: l10n_ve_dmp
+#: model:account.report.line,name:l10n_ve_dmp.tax_report_ve_line_payable
+msgid "Tax payable for the period"
+msgstr "Total cuota tributaria del período"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_retention.py:0
+msgid ""
+"The reception date of an emitted customer IVA withholding receipt cannot be "
+"changed: it decides the period of the IVA return. Cancel the receipt and "
+"register it again."
+msgstr ""
+"La fecha de recepción de un comprobante de retención de IVA de un cliente ya "
+"emitido no se puede cambiar: decide el período de la declaración de IVA. "
+"Anule el comprobante y regístrelo de nuevo."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_retention.py:0
+msgid ""
+"The reception date of the withholding receipt (%(date)s) is in a period "
+"already locked, until %(lock)s. A receipt received after that return was "
+"filed goes in the period it was received: enter that date."
+msgstr ""
+"La fecha de recepción del comprobante de retención (%(date)s) está en un "
+"período ya bloqueado, hasta %(lock)s. Un comprobante recibido después de "
+"presentar esa declaración va en el período en que se recibió: indique esa "
+"fecha."
+
+#. module: l10n_ve_dmp
+#: model:account.report.line,name:l10n_ve_dmp.tax_report_ve_line_withheld
+msgid "IVA withheld by customers in the period"
+msgstr "Retenciones de IVA soportadas en el período"
+
+#. module: l10n_ve_dmp
+#: model:account.report.line,name:l10n_ve_dmp.tax_report_ve_line_payable_net
+msgid "Tax payable after the withholdings of the period"
+msgstr "Total a pagar con las retenciones del período"
+
+#. module: l10n_ve_dmp
+#: model:account.report.line,name:l10n_ve_dmp.tax_report_ve_line_withheld_excess
+msgid "Withholdings of the period not deducted"
+msgstr "Retenciones del período pendientes por descontar"
+
+#. module: l10n_ve_dmp
+#: model:ir.actions.act_window,name:l10n_ve_dmp.action_account_wh_ut
+#: model:ir.ui.menu,name:l10n_ve_dmp.menu_account_wh_ut
+msgid "Tax Unit"
+msgstr "Unidad Tributaria"
+
+#. module: l10n_ve_dmp
+#: model:ir.model,name:l10n_ve_dmp.model_account_wh_ut
+msgid "Tax Unit (Unidad Tributaria)"
+msgstr "Unidad Tributaria"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_retention__base_amount
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_summary__base_amount
+msgid "Taxable Base"
+msgstr "Base imponible"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_line__base_percent
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_islr_rates__base
+msgid "Taxable Base (%)"
+msgstr "Base imponible (%)"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+msgid "Taxed Internal Sales or Exports"
+msgstr "Ventas internas o exportaciones gravadas"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+msgid "Taxpayer type: %s"
+msgstr "Tipo de contribuyente: %s"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_retention.py:0
+msgid "The line invoice must be included in the receipt invoices."
+msgstr ""
+"La factura de la línea debe estar incluida en las facturas del comprobante."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_bank_statement_line__exclude_from_book
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_move__exclude_from_book
+msgid ""
+"The purchase / sales book leaves out this document and its withholding "
+"receipts."
+msgstr ""
+"El libro de compras / ventas omite este documento y sus comprobantes de "
+"retención."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+msgid "The start date must be before the end date."
+msgstr "La fecha inicial debe ser anterior a la fecha final."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.constraint,message:l10n_ve_dmp.constraint_account_retention_account_retention_code_partner_uniq
+msgid "The withholding control code must be unique per partner."
+msgstr "El número de control del comprobante debe ser único por contacto."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.constraint,message:l10n_ve_dmp.constraint_account_retention_account_retention_name_company_uniq
+msgid "The withholding receipt number must be unique per company."
+msgstr "El número del comprobante de retención debe ser único por compañía."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/wizard/account_ve_seniat_file.py:0
+msgid ""
+"There are no emitted %(type)s withholding receipts between %(date_from)s and"
+" %(date_to)s."
+msgstr ""
+"No hay comprobantes de retención de %(type)s emitidos entre %(date_from)s y "
+"%(date_to)s."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_move.py:0
+msgid "There are no invoice lines with IVA greater than zero to withhold."
+msgstr "No hay líneas de factura con IVA mayor a cero para retener."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.constraint,message:l10n_ve_dmp.constraint_account_wh_ut_account_wh_ut_date_uniq
+msgid "There is already a Tax Unit value for this date."
+msgstr "Ya existe un valor de Unidad Tributaria para esta fecha."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_retention.py:0
+msgid ""
+"These withholding receipts are listed in fiscal books pending approval or "
+"approved (%s). Set those books back to analysis before deleting the "
+"receipts."
+msgstr ""
+"Estos comprobantes de retención figuran en libros fiscales pendientes de "
+"aprobación o aprobados (%s). Regrese esos libros a análisis antes de "
+"eliminar los comprobantes."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_partner__contribuyente_seniat
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_users__contribuyente_seniat
+msgid "Tipo de Contribuyente"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_partner__filter_partner
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_users__filter_partner
+msgid "Tipo de contacto"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_account_retention_document
+msgid "Tipo de transacción"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book__date_to
+msgid "To"
+msgstr "Hasta"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_retention_list
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_ve_book_form
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_wh_islr_employee_list
+msgid "Total"
+msgstr "Total"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention__total_iva_amount
+msgid "Total IVA"
+msgstr "Total IVA"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention__total_invoice_amount
+msgid "Total Invoices"
+msgstr "Total facturas"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:account.report.line,name:l10n_ve_dmp.tax_report_ve_line_p_tot
+msgid "Total purchases and tax credits of the period"
+msgstr "Total compras y créditos fiscales del período"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+msgid "Total Purchases incl. IVA"
+msgstr "Total compras incluyendo IVA"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:account.report.line,name:l10n_ve_dmp.tax_report_ve_line_s_tot
+msgid "Total sales and output tax"
+msgstr "Total ventas y débitos fiscales"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+msgid "Total Sales incl. IVA"
+msgstr "Total ventas incluyendo IVA"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention__total_retention_amount
+msgid "Total Withheld"
+msgstr "Total retenido"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_account_retention_document
+msgid "Total con IVA"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__total
+msgid "Total incl. IVA"
+msgstr "Total con IVA"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_account_retention_document
+msgid "Total retenido ("
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_ve_book
+msgid "Totales"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+msgid "TOTALS"
+msgstr "TOTALES"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__transaction_type
+msgid "Transaction Type"
+msgstr "Tipo de transacción"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_ve_book__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Tipo de actividad de excepción en el registro."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_wh_islr_concept__withholdable
+msgid "Uncheck it for concepts that are not subject to ISLR withholding."
+msgstr ""
+"Desmárquelo en los conceptos que no están sujetos a retención de ISLR."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/hooks.py:0
+msgid "Unclassified"
+msgstr "Sin clasificar"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_ve_book_form
+msgid "Update Book"
+msgstr "Actualizar libro"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+msgid "Update the book before sending it for approval."
+msgstr "Actualice el libro antes de enviarlo a aprobación."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+msgid "Update the book to load its data before printing it."
+msgstr "Actualice el libro para cargar sus datos antes de imprimirlo."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_ut__date
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_islr_rates__date_from
+msgid "Valid From"
+msgstr "Vigente desde"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_ut__amount
+msgid "Value (Bs)"
+msgstr "Valor (Bs)"
+
+#. module: l10n_ve_dmp
+#: model:account.report.column,name:l10n_ve_dmp.tax_report_ve_column_tax
+msgid "VAT"
+msgstr "IVA"
+
+#. module: l10n_ve_dmp
+#: model:account.report,name:l10n_ve_dmp.tax_report_ve
+msgid "VAT Return"
+msgstr "Declaración de IVA (Forma 30)"
+
+#. module: l10n_ve_dmp
+#: model:ir.actions.act_window,name:l10n_ve_dmp.action_account_retention_supplier_islr
+msgid "Vendor ISLR Withholdings"
+msgstr "Retenciones ISLR de proveedores"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:ir.actions.act_window,name:l10n_ve_dmp.action_account_retention_supplier_iva
+msgid "Vendor IVA Withholdings"
+msgstr "Retenciones IVA de proveedores"
+
+#. module: l10n_ve_dmp
+#: model:ir.actions.act_window,name:l10n_ve_dmp.action_account_retention_supplier_municipal
+msgid "Vendor Municipal Withholdings"
+msgstr "Retenciones municipales de proveedores"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_tax__l10n_ve_tax_type
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_tax_group__l10n_ve_tax_type
+msgid ""
+"Venezuela: how the purchase and sales books, the IVA withholdings and the "
+"tax report treat the taxes of this group. Exempt and SDCF taxes are exempt "
+"whatever their rate; a tax without rate in a rated group is exempt too. "
+"Not VAT keeps the taxes out of the IVA (municipal taxes, for instance). "
+"The taxes of a group without classification count as IVA when the line has "
+"no classified one, by their rate against the general rate."
+msgstr ""
+"Venezuela: cómo tratan los libros de compras y ventas, las retenciones de "
+"IVA y la declaración de IVA los impuestos de este grupo. Los impuestos "
+"exentos y SDCF son exentos cualquiera sea su alícuota; un impuesto sin "
+"alícuota en un grupo con alícuota también es exento. «No es IVA» deja los "
+"impuestos fuera del IVA (por ejemplo, los municipales). Los impuestos de "
+"un grupo sin clasificación cuentan como IVA cuando la línea no tiene uno "
+"clasificado, según su alícuota frente a la general."
+
+#. module: l10n_ve_dmp
+#: model:ir.ui.menu,name:l10n_ve_dmp.menu_ve_withholding_config
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.extra_company_venezuela_setting
+msgid "Venezuelan Withholdings"
+msgstr "Retenciones Venezuela"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book__website_message_ids
+msgid "Website Messages"
+msgstr "Mensajes del sitio web"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_ve_book__website_message_ids
+msgid "Website communication history"
+msgstr "Historial de comunicaciones del sitio web"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_summary__retention_amount
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_islr_employee__withheld_amount
+msgid "Withheld"
+msgstr "Retenido"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_line__retention_amount
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_retention__retention_amount
+msgid "Withheld Amount"
+msgstr "Monto retenido"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_retention__retention_scope__customer
+msgid "Withheld by customer"
+msgstr "Retenida por el cliente"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_retention__retention_scope__supplier
+msgid "Withheld from vendor"
+msgstr "Retenida al proveedor"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_islr_concept__withholdable
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_wh_islr_concept_search
+msgid "Withholdable"
+msgstr "Sujeto a retención"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention__retention_line_ids
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_retention_form
+msgid "Withholding Lines"
+msgstr "Líneas de retención"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_line__retention_rate
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_islr_rates__wh_perc
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_islr_employee__rate
+msgid "Withholding Rate (%)"
+msgstr "Tasa de retención (%)"
+
+#. module: l10n_ve_dmp
+#: model:ir.actions.report,name:l10n_ve_dmp.action_report_account_retention
+#: model:ir.model,name:l10n_ve_dmp.model_account_retention
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_cancel_wizard__retention_id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_line__retention_id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_retention__retention_id
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_retention_form
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_move__retention_entry_ids
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_bank_statement_line__retention_entry_ids
+msgid "Withholding Receipt"
+msgstr "Comprobante de retención"
+
+#. module: l10n_ve_dmp
+#: model:ir.model,name:l10n_ve_dmp.model_account_retention_line
+msgid "Withholding Receipt Line"
+msgstr "Línea de comprobante de retención"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__wh_number
+msgid "Withholding Receipt No."
+msgstr "N° de comprobante"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/wizard/account_retention_generate_wizard.py:0
+#: model:ir.actions.act_window,name:l10n_ve_dmp.action_account_retention
+#: model:ir.ui.menu,name:l10n_ve_dmp.menu_account_retention
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_company_form_l10n_ve
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_retention_search
+msgid "Withholding Receipts"
+msgstr "Comprobantes de retención"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention__retention_scope
+msgid "Withholding Scope"
+msgstr "Retención aplicada"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention__type_retention
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_retention__type_retention
+msgid "Withholding Type"
+msgstr "Tipo de retención"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_retention_generate_wizard_form
+msgid "Withholding Types"
+msgstr "Tipos de retención"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_wh_islr_rates__minimum
+msgid ""
+"Withholding applies only when the taxable base exceeds this amount of Tax "
+"Units."
+msgstr ""
+"La retención solo aplica cuando la base imponible supera esta cantidad de "
+"Unidades Tributarias."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_retention.py:0
+msgid "Withholding receipts %(type)s - %(company)s"
+msgstr "Comprobantes de retención %(type)s - %(company)s"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book__retention_ids
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_ve_book_summary__section__retention
+#: model:ir.ui.menu,name:l10n_ve_dmp.menu_account_retention_customer
+#: model:ir.ui.menu,name:l10n_ve_dmp.menu_account_retention_root
+#: model:ir.ui.menu,name:l10n_ve_dmp.menu_account_retention_supplier
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_move__retention_total
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_ve_book_form
+msgid "Withholdings"
+msgstr "Retenciones"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book__summary_retention_ids
+msgid "Withholdings Summary"
+msgstr "Resumen de retenciones"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__sdcf
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_tax_group__l10n_ve_tax_type__sdcf
+msgid "Without Tax Credit (SDCF)"
+msgstr "Sin derecho a crédito fiscal (SDCF)"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_seniat_file__year
+msgid "Year"
+msgstr "Año"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_ve_book_line__z_report
+msgid "Z Report No."
+msgstr "N° reporte Z"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_bank_statement_line__z_report_number
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_move__z_report_number
+msgid "Z Report Number"
+msgstr "N° reporte Z"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_ve_book_form
+msgid "e.g. Purchase Book October 2026"
+msgstr "ej. Libro de compras octubre 2026"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.report_ve_book
+msgid "hasta"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/wizard/account_retention_generate_wizard.py:0
+msgid "id"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_partner__islr_withholding_agent
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_users__islr_withholding_agent
+msgid "¿Agente de retención de ingresos?"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_partner__agente_retencion_mun
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_users__agente_retencion_mun
+msgid "¿Es Agente de Retención Municipal?"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_partner__wh_iva_agent
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_users__wh_iva_agent
+msgid "Agente de retención"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_partner__iva_sale_account_id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_users__iva_sale_account_id
+msgid "Cuenta Retención IVA Ventas"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_res_partner__iva_sale_account_id
+#: model:ir.model.fields,help:l10n_ve_dmp.field_res_users__iva_sale_account_id
+msgid "IVA que el cliente le retiene a la compañía (activo circulante)."
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_partner__iva_purchase_account_id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_users__iva_purchase_account_id
+msgid "Cuenta Retención IVA Proveedores"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_res_partner__iva_purchase_account_id
+#: model:ir.model.fields,help:l10n_ve_dmp.field_res_users__iva_purchase_account_id
+msgid "IVA que la compañía le retiene al proveedor (pasivo circulante)."
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_partner__islr_sale_account_id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_users__islr_sale_account_id
+msgid "Cuenta Retención ISLR Ventas"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_res_partner__islr_sale_account_id
+#: model:ir.model.fields,help:l10n_ve_dmp.field_res_users__islr_sale_account_id
+msgid "ISLR que el cliente le retiene a la compañía (activo circulante)."
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_partner__islr_purchase_account_id
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_users__islr_purchase_account_id
+msgid "Cuenta Retención ISLR Proveedores"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_res_partner__islr_purchase_account_id
+#: model:ir.model.fields,help:l10n_ve_dmp.field_res_users__islr_purchase_account_id
+msgid "ISLR que la compañía le retiene al proveedor (pasivo circulante)."
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_company__retention_currency_id
+msgid "Moneda de las Retenciones"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_res_company__retention_currency_id
+msgid ""
+"Moneda en que se generan los comprobantes de retención de IVA e ISLR. Los "
+"montos se convierten a la tasa con que se registró cada factura."
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_line__company_currency_id
+msgid "Company Currency"
+msgstr "Moneda de la compañía"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_line__base_amount_company
+msgid "Base Amount (Company Currency)"
+msgstr "Base imponible (moneda de la compañía)"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_line__iva_amount_company
+msgid "IVA Amount (Company Currency)"
+msgstr "Monto IVA (moneda de la compañía)"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_line__subtract_amount_company
+msgid "Subtrahend (Company Currency)"
+msgstr "Sustraendo (moneda de la compañía)"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_line__retention_amount_company
+msgid "Withheld Amount (Company Currency)"
+msgstr "Monto retenido (moneda de la compañía)"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/res_partner.py:0
+msgid "Indique el %% de retención de IVA del agente de retención '%s'."
+msgstr ""
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/res_partner.py:0
+msgid ""
+"La cuenta '%(account)s' no puede usarse como %(field)s: debe ser de tipo "
+"%(type)s."
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention__date_delivery
+msgid "Delivery Date"
+msgstr "Fecha de entrega"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_retention__date_delivery
+msgid ""
+"Date the receipt was delivered to the vendor (Providencia "
+"SNAT/2025/000054, art. 16). Set when the receipt is sent by email."
+msgstr ""
+"Fecha en que se entregó el comprobante al proveedor (Providencia "
+"SNAT/2025/000054, art. 16). Se fija al enviarlo por correo."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention__date_reception
+msgid "Reception Date"
+msgstr "Fecha de recepción"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_retention__date_accounting
+msgid ""
+"Date of the journal entry; set to the entry date when the receipt is "
+"emitted."
+msgstr ""
+"Fecha del asiento contable; al emitir el comprobante toma la fecha del "
+"asiento."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_move__iva_retention_pending
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_bank_statement_line__iva_retention_pending
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_invoice_filter_retention
+msgid "IVA Withholding Pending"
+msgstr "Retención de IVA pendiente"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_move__iva_retention_pending
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_bank_statement_line__iva_retention_pending
+msgid ""
+"Posted invoice whose IVA withholding receipt is not generated or not "
+"emitted yet."
+msgstr ""
+"Factura publicada cuyo comprobante de retención de IVA no se ha "
+"generado o no se ha emitido."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_move__islr_retention_pending
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_bank_statement_line__islr_retention_pending
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_invoice_filter_retention
+msgid "ISLR Withholding Pending"
+msgstr "Retención de ISLR pendiente"
+
+#. module: l10n_ve_dmp
+#: model:ir.actions.act_window,name:l10n_ve_dmp.action_invoices_retention_pending_supplier
+#: model:ir.ui.menu,name:l10n_ve_dmp.menu_invoices_retention_pending_supplier
+msgid "Bills to Withhold"
+msgstr "Facturas por retener"
+
+#. module: l10n_ve_dmp
+#: model:ir.actions.act_window,name:l10n_ve_dmp.action_invoices_retention_pending_customer
+msgid "Invoices Withheld by Customers"
+msgstr "Facturas retenidas por clientes"
+
+#. module: l10n_ve_dmp
+#: model:ir.ui.menu,name:l10n_ve_dmp.menu_invoices_retention_pending_customer
+msgid "Invoices to Register"
+msgstr "Facturas por registrar"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_retention_form
+msgid "Send by Email"
+msgstr "Enviar por correo"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_retention_form
+msgid "Customer Receipt Number"
+msgstr "N° comprobante del cliente"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_retention_form
+msgid "Customer Receipt Date"
+msgstr "Fecha del comprobante del cliente"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_retention.py:0
+msgid ""
+"Emitted or cancelled withholding receipts cannot be changed (%s). "
+"Cancel the receipt and generate a new one from the invoice."
+msgstr ""
+"Los comprobantes de retención emitidos o anulados no se pueden "
+"modificar (%s). Anule el comprobante y genere uno nuevo desde la "
+"factura."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_retention.py:0
+msgid "Only draft withholding receipts can be emitted."
+msgstr "Solo se pueden emitir comprobantes de retención en borrador."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_retention.py:0
+msgid ""
+"Enter the number of the receipt issued by the customer before "
+"registering it."
+msgstr ""
+"Indique el número del comprobante emitido por el cliente antes de "
+"registrarlo."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_retention.py:0
+msgid "The invoices must be posted to emit the withholding: %s."
+msgstr "Las facturas deben estar publicadas para emitir la retención: %s."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_retention.py:0
+msgid ""
+"The withholding of %(invoice)s (%(withheld)s) is more than what is "
+"still owed on it (%(residual)s). If it was paid in full, unreconcile "
+"the payment before withholding."
+msgstr ""
+"La retención de %(invoice)s (%(withheld)s) supera lo que aún se adeuda "
+"(%(residual)s). Si se pagó completa, rompa la conciliación del pago "
+"antes de retener."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_retention.py:0
+msgid "Send Withholding Receipt"
+msgstr "Enviar comprobante de retención"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_retention.py:0
+msgid ""
+"The lines of emitted or cancelled withholding receipts cannot be "
+"changed."
+msgstr ""
+"Las líneas de comprobantes de retención emitidos o anulados no se "
+"pueden modificar."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_retention.py:0
+msgid ""
+"The lines of emitted or cancelled withholding receipts cannot be "
+"deleted."
+msgstr ""
+"Las líneas de comprobantes de retención emitidos o anulados no se "
+"pueden eliminar."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_move.py:0
+msgid ""
+"'%(agent)s' is not configured as a %(type)s withholding agent "
+"(Withholdings tab of the contact)."
+msgstr ""
+"'%(agent)s' no está configurado como agente de retención de %(type)s "
+"(pestaña Retenciones del contacto)."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_move.py:0
+msgid "Withholdings are generated from posted invoices: %s."
+msgstr "Las retenciones se generan desde facturas publicadas: %s."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_move.py:0
+msgid "There is nothing to withhold on the selected invoices."
+msgstr "No hay nada que retener en las facturas seleccionadas."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_move.py:0
+msgid ""
+"%(move)s has the withholding receipt(s) %(receipts)s: cancel them "
+"before resetting it to draft or cancelling it."
+msgstr ""
+"%(move)s tiene los comprobantes de retención %(receipts)s: anúlelos "
+"antes de pasarla a borrador o cancelarla."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_move.py:0
+msgid ""
+"This entry belongs to the withholding receipt %s: cancel the receipt "
+"instead."
+msgstr ""
+"Este asiento pertenece al comprobante de retención %s: anule el "
+"comprobante."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/wizard/account_payment_register.py:0
+msgid "Check them"
+msgstr "Revisarlas"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/wizard/account_payment_register.py:0
+msgid "Invoices pending withholding"
+msgstr "Facturas con retención pendiente"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_res_partner__agente_retencion_mun
+#: model:ir.model.fields,help:l10n_ve_dmp.field_res_users__agente_retencion_mun
+msgid ""
+"Cliente: le retiene impuesto municipal a la compañía. Las retenciones a "
+"proveedores se activan en la compañía (pestaña Localización Venezuela)."
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_res_company__retention_auto_iva
+msgid ""
+"Crea el comprobante de retención de IVA en borrador al publicar una factura "
+"de proveedor."
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_company__retention_auto_iva
+msgid "Retención de IVA automática"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_res_company__retention_auto_islr
+msgid ""
+"Crea el comprobante de retención de ISLR en borrador al publicar una "
+"factura de proveedor con conceptos de ISLR."
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_company__retention_auto_islr
+msgid "Retención de ISLR automática"
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_retention__date_reception
+msgid ""
+"Receipts issued by customers: date the receipt was received. The sales book "
+"records the receipt in the period of this date (of the emission date when it "
+"is empty)."
+msgstr ""
+"Comprobantes emitidos por clientes: fecha en que se recibió el comprobante. "
+"El libro de ventas registra el comprobante en el período de esta fecha (de la "
+"fecha de emisión cuando está vacía)."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention__auto_created
+msgid "Auto Created"
+msgstr "Creado automáticamente"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_retention__auto_created
+msgid ""
+"Draft created when the vendor bill was posted: it takes the emission "
+"date of the day it is emitted."
+msgstr ""
+"Borrador creado al publicar la factura de proveedor: toma como fecha "
+"de emisión el día en que se emite."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_move__islr_retention_pending
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_bank_statement_line__islr_retention_pending
+msgid ""
+"Posted vendor bill with ISLR concepts whose ISLR withholding receipt "
+"is not generated or not emitted yet."
+msgstr ""
+"Factura de proveedor publicada con conceptos de ISLR cuyo comprobante "
+"de retención de ISLR no se ha generado o no se ha emitido."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/wizard/account_payment_register.py:0
+msgid ""
+"Some invoices have a withholding pending (receipt not emitted or not "
+"registered yet): process it before the payment so the withheld amount "
+"is not settled by it."
+msgstr ""
+"Algunas facturas tienen una retención pendiente (comprobante sin "
+"emitir o sin registrar): procésela antes del pago para que este no "
+"salde el monto retenido."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_move.py:0
+msgid ""
+"Cancel the withholding receipt(s) %s before cancelling the invoice "
+"with a credit note."
+msgstr ""
+"Anule los comprobantes de retención %s antes de cancelar la factura "
+"con una nota de crédito."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_islr_rates__tariff
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_wh_islr_rates_list
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_islr_bracket__tariff
+msgid "Tariff"
+msgstr "Tarifa"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_wh_islr_rates__tariff
+msgid ""
+"Tarifa N° 2: 15 % up to 2,000 UT, 22 % minus 140 UT up to 3,000 UT, 34 "
+"% minus 500 UT above, on the net amounts paid to the beneficiary in "
+"the fiscal year, minus what was already withheld."
+msgstr ""
+"Tarifa N° 2: 15 % hasta 2.000 UT, 22 % menos 140 UT hasta 3.000 UT, 34 "
+"% menos 500 UT por encima, sobre los montos netos pagados al "
+"beneficiario en el ejercicio, menos lo ya retenido."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_wh_islr_rates__tariff__fixed
+msgid "Fixed Rate"
+msgstr "Porcentaje fijo"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_wh_islr_rates__tariff__tarifa_2
+msgid "Tarifa N° 2 (accumulated)"
+msgstr "Tarifa N° 2 (acumulativa)"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_retention.py:0
+msgid ""
+"Complete the Tarifa N° 2 lines (%s): enter the rate of the bracket and "
+"the subtrahend that give the withholding on what was paid to this "
+"beneficiary in the fiscal year, minus what was already withheld."
+msgstr ""
+"Complete las líneas de Tarifa N° 2 (%s): indique el porcentaje del "
+"tramo y el sustraendo que dan la retención sobre lo pagado a este "
+"beneficiario en el ejercicio, menos lo ya retenido."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_islr_rates__base_rule
+msgid "Base Rule"
+msgstr "Regla de la base"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_wh_islr_rates__base_rule
+msgid ""
+"Untaxed Amount: the untaxed amount of the invoice lines. Amount Paid / "
+"(1 + IVA): the total of the lines divided by 1 plus the general IVA "
+"rate (payments of credit and debit card issuers)."
+msgstr ""
+"Monto sin impuestos: la base sin IVA de las líneas de la factura. "
+"Monto pagado / (1 + IVA): el total de las líneas dividido entre 1 más "
+"la alícuota general del IVA (pagos de emisoras de tarjetas de crédito "
+"o consumo)."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_wh_islr_rates__base_rule__untaxed
+msgid "Untaxed Amount"
+msgstr "Monto sin impuestos"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_wh_islr_rates__base_rule__total_without_iva
+msgid "Amount Paid / (1 + IVA)"
+msgstr "Monto pagado / (1 + IVA)"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_islr_rates__date_to
+msgid "Valid To"
+msgstr "Vigente hasta"
+
+#. module: l10n_ve_dmp
+#: model:ir.model,name:l10n_ve_dmp.model_account_wh_islr_bracket
+msgid "ISLR Tariff Bracket"
+msgstr "Tramo de tarifa de ISLR"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields.selection,name:l10n_ve_dmp.selection__account_wh_islr_bracket__tariff__tarifa_2
+msgid "Tarifa N° 2"
+msgstr "Tarifa N° 2"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_islr_bracket__up_to_ut
+msgid "Up To (UT)"
+msgstr "Hasta (UT)"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_wh_islr_bracket__up_to_ut
+msgid "0: no upper limit."
+msgstr "0: sin límite superior."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_islr_bracket__rate
+msgid "Rate (%)"
+msgstr "Porcentaje (%)"
+
+#. module: l10n_ve_dmp
+#: model:ir.actions.act_window,name:l10n_ve_dmp.action_account_wh_islr_bracket
+#: model:ir.ui.menu,name:l10n_ve_dmp.menu_account_wh_islr_bracket
+msgid "ISLR Tariff Brackets"
+msgstr "Tramos de tarifas de ISLR"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_line__t2_accumulated_base
+msgid "Net Paid Before in the Year"
+msgstr "Neto pagado antes en el ejercicio"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_line__t2_withheld_before
+msgid "Withheld Before in the Year"
+msgstr "Retenido antes en el ejercicio"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_line__t2_bracket_id
+msgid "Tarifa N° 2 Bracket"
+msgstr "Tramo de Tarifa N° 2"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_line__t2_manual
+msgid "Tarifa N° 2 Set by Hand"
+msgstr "Tarifa N° 2 indicada a mano"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_retention_line__t2_manual
+msgid ""
+"The rate or the subtrahend of this Tarifa N° 2 line were changed by "
+"hand: the emission keeps them."
+msgstr ""
+"El porcentaje o el sustraendo de esta línea de Tarifa N° 2 se "
+"cambiaron a mano: la emisión los conserva."
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_retention_form
+msgid "Recalculate Tarifa N° 2"
+msgstr "Recalcular Tarifa N° 2"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_wh_islr.py:0
+msgid "The validity of the ISLR rate %s ends before it starts."
+msgstr "La vigencia de la tarifa de ISLR %s termina antes de empezar."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_wh_islr.py:0
+msgid ""
+"The ISLR rates %(rate)s and %(other)s of the same concept and person "
+"type are valid on the same dates."
+msgstr ""
+"Las tarifas de ISLR %(rate)s y %(other)s del mismo concepto y tipo de "
+"persona están vigentes en las mismas fechas."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_wh_islr.py:0
+msgid ""
+"The brackets of %s are not configured (Venezuelan withholdings "
+"configuration)."
+msgstr ""
+"Los tramos de %s no están configurados (configuración de Retenciones "
+"Venezuela)."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention_line__t2_accumulated_ut
+msgid "Net Paid Before in the Year (UT)"
+msgstr "Neto pagado antes en el ejercicio (UT)"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_res_partner__wh_iva_rate
+#: model:ir.model.fields,help:l10n_ve_dmp.field_res_users__wh_iva_rate
+msgid ""
+"Proveedor: % del IVA que la compañía le retiene (75 % general; 100 % "
+"en los casos del art. 5 de la Providencia SNAT/2025/000054; vacío = 75 "
+"%). Cliente agente de retención: % que el cliente le retiene a la "
+"compañía. Obligatorio para los agentes de retención."
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_res_partner__islr_withholding_agent
+#: model:ir.model.fields,help:l10n_ve_dmp.field_res_users__islr_withholding_agent
+msgid ""
+"Compañía: practica retenciones de ISLR a sus proveedores. Cliente: le "
+"retiene ISLR a la compañía."
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_res_company__aplicar_retencion_municipal
+msgid "La compañía practica retenciones municipales a sus proveedores."
+msgstr ""
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_debit_note__l10n_ve_partner_document_number
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_move_reversal__l10n_ve_partner_document_number
+msgid "Vendor Document Number"
+msgstr "N° de documento del proveedor"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_move_reversal__l10n_ve_partner_document_number
+msgid ""
+"Number the vendor gave the credit note. It is the reference of the credit "
+"note and the number the purchase book and the withholding receipts print."
+msgstr ""
+"Número que el proveedor dio a la nota de crédito. Es la referencia de la nota "
+"de crédito y el número que imprimen el libro de compras y los comprobantes de "
+"retención."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_debit_note__l10n_ve_partner_document_number
+msgid ""
+"Number the vendor gave the debit note. It is the reference of the debit note "
+"and the number the purchase book and the withholding receipts print."
+msgstr ""
+"Número que el proveedor dio a la nota de débito. Es la referencia de la nota "
+"de débito y el número que imprimen el libro de compras y los comprobantes de "
+"retención."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_bank_statement_line__is_import_invoice
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_move__is_import_invoice
+msgid "Import Invoice"
+msgstr "Factura de importación"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_bank_statement_line__is_import_invoice
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_move__is_import_invoice
+msgid ""
+"Vendor bill of an import (customs form, customs agent, foreign vendor): it "
+"asks for the import form and file numbers and the purchase book reports it "
+"in the import columns."
+msgstr ""
+"Factura de proveedor de una importación (planilla de aduana, agente aduanal, "
+"proveedor extranjero): pide los números de planilla y de expediente de "
+"importación y el libro de compras la reporta en las columnas de importación."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_move.py:0
+msgid "credit note"
+msgstr "nota de crédito"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_move.py:0
+msgid "debit note"
+msgstr "nota de débito"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_move.py:0
+msgid "Enter in the reference of the %(note)s %(move)s the number the vendor gave it."
+msgstr ""
+"Indique en la referencia de la %(note)s %(move)s el número que le dio el "
+"proveedor."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_move.py:0
+msgid ""
+"The reference of the %(note)s %(move)s is the text Odoo filled in (%(ref)s). "
+"Replace it with the number the vendor gave the %(note)s."
+msgstr ""
+"La referencia de la %(note)s %(move)s es el texto que colocó Odoo (%(ref)s). "
+"Reemplácelo por el número que el proveedor dio a la %(note)s."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_retention.py:0
+msgid ""
+"The emission date of the withholding receipt (%(date)s) cannot be before "
+"the date of its invoices (%(invoice_date)s)."
+msgstr ""
+"La fecha de emisión del comprobante de retención (%(date)s) no puede ser "
+"anterior a la fecha de sus facturas (%(invoice_date)s)."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_retention.py:0
+msgid ""
+"The reception date of the withholding receipt (%(reception)s) cannot be "
+"before its emission date (%(date)s)."
+msgstr ""
+"La fecha de recepción del comprobante de retención (%(reception)s) no puede "
+"ser anterior a su fecha de emisión (%(date)s)."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_ve_book.py:0
+msgid "Receipt Reception Date"
+msgstr "Fecha de recepción del comprobante"
+
+#. module: l10n_ve_dmp
+#: model:ir.model,name:l10n_ve_dmp.model_account_wh_islr_employee
+msgid "Employee ISLR Withholding"
+msgstr "Retención de ISLR de empleado"
+
+#. module: l10n_ve_dmp
+#: model:ir.actions.act_window,name:l10n_ve_dmp.action_account_wh_islr_employee
+#: model:ir.ui.menu,name:l10n_ve_dmp.menu_account_wh_islr_employee
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_wh_islr_employee_list
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_wh_islr_employee_search
+msgid "Employee ISLR Withholdings"
+msgstr "Retenciones de ISLR de empleados"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_islr_employee__date
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_wh_islr_employee_search
+msgid "Payment Date"
+msgstr "Fecha de pago"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_islr_employee__name
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_account_wh_islr_employee_search
+msgid "Employee"
+msgstr "Empleado"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_wh_islr_employee__amount
+msgid "Amount Paid"
+msgstr "Monto pagado"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_wh_islr_employee__date
+msgid ""
+"Date of the payment or credit in account of the salary: the ISLR XML "
+"of its month reports it."
+msgstr ""
+"Fecha del pago o abono en cuenta del sueldo: el XML de ISLR de su mes "
+"lo reporta."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_wh_islr_employee__rif
+msgid "RIF of the employee, with its letter (V012345678)."
+msgstr "RIF del empleado, con su letra (V012345678)."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_wh_islr_employee__concept_code
+msgid ""
+"Code of the concept in the SENIAT table: 001 for salaries and other "
+"remunerations."
+msgstr ""
+"Código del concepto en la tabla del SENIAT: 001 para sueldos, "
+"salarios y demás remuneraciones."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_wh_islr_employee__amount
+msgid "Salary paid or credited in the period."
+msgstr "Sueldo pagado o abonado en cuenta en el período."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_wh_islr_employee__rate
+msgid ""
+"Percentage of the employee's ISLR form (AR-I); 0 when nothing is "
+"withheld."
+msgstr ""
+"Porcentaje de la planilla AR-I del empleado; 0 cuando no se le "
+"retiene."
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.actions.act_window,help:l10n_ve_dmp.action_account_wh_islr_employee
+msgid "Register the ISLR withheld from the salaries of the employees"
+msgstr "Registre el ISLR retenido de los sueldos de los empleados"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.actions.act_window,help:l10n_ve_dmp.action_account_wh_islr_employee
+msgid ""
+"Enter or import (Favorites &gt; Import records) one line per employee and "
+"payment. The monthly\n"
+"                ISLR XML of the SENIAT reports them with concept 001."
+msgstr ""
+"Ingrese o importe (Favoritos &gt; Importar registros) una línea por empleado "
+"y pago. El XML\n"
+"                mensual de ISLR del SENIAT los reporta con el concepto 001."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/tools/partner_identifiers.py:0
+msgid "Identity Card (Cédula)"
+msgstr "Cédula de identidad"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/tools/partner_identifiers.py:0
+msgid ""
+"Identity card of Venezuelans (V) and foreign residents (E): the letter and 4 "
+"to 8 digits, without check digit. A number with its check digit is a RIF: "
+"type it in the Tax ID."
+msgstr ""
+"Cédula de identidad de venezolanos (V) y extranjeros residentes (E): la letra "
+"y de 4 a 8 dígitos, sin dígito verificador. Un número con dígito verificador "
+"es un RIF: ingréselo en el RIF (Tax ID)."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_journal__control_number_auto
+msgid "Automatic Control Number"
+msgstr "Número de control automático"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_journal__control_number_auto
+msgid ""
+"Customer invoices, credit notes and debit notes of this journal posted "
+"without a control number get the next number of the control number "
+"sequence. A number typed in the document is kept."
+msgstr ""
+"Las facturas, notas de crédito y notas de débito de clientes de este diario "
+"que se publiquen sin número de control reciben el siguiente número de la "
+"secuencia. Si el documento ya tiene un número escrito, se conserva."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_journal__control_number_sequence_id
+msgid "Control Number Sequence"
+msgstr "Secuencia del número de control"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_journal__control_number_next
+msgid "Next Control Number"
+msgstr "Próximo número de control"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_journal.py:0
+msgid "Control numbers - %s"
+msgstr "Números de control - %s"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_move__control_number_key
+msgid "Control Number Key"
+msgstr "Clave del número de control"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_move__control_number_key
+msgid "Control number normalized to find the documents that already use it."
+msgstr ""
+"Número de control normalizado para encontrar los documentos que ya lo usan."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_move.py:0
+msgid ""
+"The control number %(number)s of %(move)s is already used by %(other)s."
+msgstr "El número de control %(number)s de %(move)s ya lo usa %(other)s."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_move.py:0
+msgid ""
+"The control number %(number)s of %(move)s is already used by %(other)s of "
+"%(partner)s."
+msgstr ""
+"El número de control %(number)s de %(move)s ya lo usa %(other)s de "
+"%(partner)s."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_move__iva_retention_estimate
+msgid "Estimated IVA Withholding"
+msgstr "Retención de IVA estimada"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_move__iva_retention_estimate
+msgid "IVA the receipt would withhold if it were generated now."
+msgstr "IVA que retendría el comprobante si se generara ahora."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_move__islr_retention_estimate
+msgid "Estimated ISLR Withholding"
+msgstr "Retención de ISLR estimada"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_move__islr_retention_estimate
+msgid ""
+"ISLR the receipt would withhold if it were generated now. Tarifa N° 2 "
+"concepts are left out."
+msgstr ""
+"ISLR que retendría el comprobante si se generara ahora. Los conceptos con "
+"Tarifa N° 2 quedan fuera."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_move__municipal_retention_estimate
+msgid "Estimated Municipal Withholding"
+msgstr "Retención municipal estimada"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_move__municipal_retention_estimate
+msgid "Municipal tax the receipt would withhold if it were generated now."
+msgstr "Impuesto municipal que retendría el comprobante si se generara ahora."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_move__retention_total
+msgid ""
+"Withheld by the receipts of the invoice, and estimated for the ones not "
+"generated yet."
+msgstr ""
+"Lo retenido por los comprobantes de la factura y lo estimado para los que "
+"aún no se generan."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_move__retention_estimated
+msgid "Retention Estimated"
+msgstr "Retención estimada"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_move__amount_net_after_retention
+msgid "Net of Withholdings"
+msgstr "Neto de retenciones"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_move__amount_net_after_retention
+msgid "Total of the invoice minus the withholdings."
+msgstr "Total de la factura menos las retenciones."
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_move_form_igtf
+msgid "Estimated Withholdings"
+msgstr "Retenciones estimadas"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_move_form_igtf
+msgid "Net to Collect"
+msgstr "Neto a cobrar"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_move_form_igtf
+msgid "Net to Pay"
+msgstr "Neto a pagar"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_move_form_igtf
+msgid "Net to Refund"
+msgstr "Neto a reembolsar"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_journal__control_number_sequence_id
+msgid ""
+"One per taxpayer, shared by the journals of the company and its branches "
+"with the automatic control number. A branch with its own series of forms "
+"can have another sequence, with its own prefix."
+msgstr ""
+"Una por contribuyente, compartida por los diarios de la compañía y sus "
+"sucursales con número de control automático. Una sucursal con su propia "
+"serie de formas libres puede tener otra secuencia, con su propio prefijo."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_journal.py:0
+msgid ""
+"The control number sequence of the journal %(journal)s belongs to "
+"%(company)s."
+msgstr ""
+"La secuencia del número de control del diario %(journal)s pertenece a "
+"%(company)s."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_move__retention_estimate_warning
+msgid "Withholdings Not Estimated"
+msgstr "Retenciones sin estimar"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_account_move__retention_estimate_warning
+msgid "What the estimate leaves out, and why."
+msgstr "Lo que el estimado deja fuera y por qué."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_move.py:0
+msgid "%(type)s not estimated: %(error)s"
+msgstr "%(type)s sin estimar: %(error)s"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_move.py:0
+msgid ""
+"ISLR: Tarifa N° 2 concepts are left out of the estimate. Their rate depends "
+"on what was paid in the fiscal year and is computed when the receipt is "
+"generated."
+msgstr ""
+"ISLR: los conceptos con Tarifa N° 2 quedan fuera del estimado. Su "
+"porcentaje depende de lo pagado en el ejercicio y se calcula al generar el "
+"comprobante."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_move.py:0
+msgid ""
+"The next control number of the journal %(journal)s, %(number)s, is already "
+"used by %(move)s. Set the next control number of the journal after the last "
+"one used."
+msgstr ""
+"El próximo número de control del diario %(journal)s, %(number)s, ya lo usa "
+"%(move)s. Indique en el diario un próximo número de control posterior al "
+"último usado."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_move.py:0
+msgid ""
+"%(move)s has the control number %(number)s: cancel it instead of deleting "
+"it."
+msgstr ""
+"%(move)s tiene el número de control %(number)s: anúlelo en lugar de "
+"eliminarlo."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_res_company__l10n_ve_dmp_enabled
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_company_form_l10n_ve
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.extra_company_venezuela_setting
+msgid "Venezuelan Localization"
+msgstr "Localización Venezuela"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_company_form_l10n_ve
+msgid "Withholding Agent"
+msgstr "Agente de retención"
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.view_company_form_l10n_ve
+msgid ""
+"The branch is a withholding agent as its root company, whose RIF it shares. "
+"Without journals, accounts or a legal representative of its own, it uses "
+"those of its parent company."
+msgstr ""
+"La sucursal es agente de retención como su compañía principal, cuyo RIF "
+"comparte. Si no tiene diarios, cuentas o representante legal propios, usa "
+"los de su compañía principal."
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.extra_company_venezuela_setting
+msgid ""
+"Each company sets its withholdings (IVA, ISLR and municipal), their "
+"journals and accounts, and its legal representative in its own form."
+msgstr ""
+"Cada compañía configura sus retenciones (IVA, ISLR y municipal), sus "
+"diarios y cuentas, y su representante legal en su propia ficha."
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.extra_company_venezuela_setting
+msgid "Company settings"
+msgstr "Configuración de la compañía"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_res_partner__muni_account
+#: model:ir.model.fields,help:l10n_ve_dmp.field_res_users__muni_account
+msgid ""
+"Municipal tax withheld from or by this contact, in the company in use. "
+"Without one, the receipt uses the account of the company."
+msgstr ""
+"Impuesto municipal retenido a este contacto o por él, en la compañía en "
+"uso. Si no tiene, el comprobante usa la cuenta de la compañía."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_move.py:0
+msgid ""
+"Enable the municipal withholding of %s in the Venezuelan Localization tab "
+"of the company."
+msgstr ""
+"Active la retención municipal de %s en la pestaña Localización Venezuela de "
+"la compañía."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_move.py:0
+msgid ""
+"%(company)s is not a %(type)s withholding agent: mark it in the Venezuelan "
+"Localization tab of the company."
+msgstr ""
+"%(company)s no es agente de retención de %(type)s: márquelo en la pestaña "
+"Localización Venezuela de la compañía."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/res_company.py:0
+msgid "%(record)s (%(field)s) belongs to another company than %(company)s."
+msgstr ""
+"%(record)s (%(field)s) pertenece a otra compañía distinta de %(company)s."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/res_company.py:0
+msgid ""
+"The books and SENIAT files of %(company)s include its branches. Select them "
+"in the company switcher: %(branches)s."
+msgstr ""
+"Los libros y archivos del SENIAT de %(company)s incluyen sus sucursales. "
+"Selecciónelas en el selector de compañías: %(branches)s."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/res_company.py:0
+msgid ""
+"The books and SENIAT files of %(company)s include its branches, and you "
+"have no access to %(branches)s."
+msgstr ""
+"Los libros y archivos del SENIAT de %(company)s incluyen sus sucursales, y "
+"usted no tiene acceso a %(branches)s."
+
+#. module: l10n_ve_dmp
+#: model_terms:ir.ui.view,arch_db:l10n_ve_dmp.extra_partner_venezuela
+msgid ""
+"Withholding data of this contact for the company in use: each company sets "
+"its own."
+msgstr ""
+"Datos de retención de este contacto para la compañía en uso: cada compañía "
+"tiene los suyos."
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,field_description:l10n_ve_dmp.field_account_retention__reminder_sent_date
+msgid "Last Reminder Sent"
+msgstr "Último recordatorio enviado"
+
+#. module: l10n_ve_dmp
+#: model:ir.model.fields,help:l10n_ve_dmp.field_res_company__l10n_ve_dmp_enabled
+msgid ""
+"The Fiscal Localization package of the company (Accounting settings) is "
+"Venezuela: the fields, menus and rules of the Venezuelan localization apply "
+"to it."
+msgstr ""
+"El paquete de Localización fiscal de la compañía (ajustes de Contabilidad) "
+"es Venezuela: los campos, menús y reglas de la localización venezolana se "
+"aplican a ella."
+
+#. module: l10n_ve_dmp
+#: model:res.groups,name:l10n_ve_dmp.group_l10n_ve_dmp_company
+msgid "Venezuelan Localization (company in use)"
+msgstr "Localización Venezuela (compañía en uso)"
+
+#. module: l10n_ve_dmp
+#: model:res.groups,comment:l10n_ve_dmp.group_l10n_ve_dmp_company
+msgid ""
+"Technical group, without users: marks what the Venezuelan localization shows"
+" only to the companies whose Fiscal Localization package is Venezuela."
+msgstr ""
+"Grupo técnico, sin usuarios: marca lo que la localización venezolana muestra"
+" solo a las compañías cuyo paquete de Localización fiscal es Venezuela."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/account_move.py:0
+msgid ""
+"Withholding receipts are only for the companies whose Fiscal Localization "
+"package is Venezuela: %s."
+msgstr ""
+"Los comprobantes de retención son solo para las compañías cuyo paquete de "
+"Localización fiscal es Venezuela: %s."
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/models/chart_template.py:0
+msgid ""
+"The tax %(tax)s of %(company)s cannot be updated to the Venezuelan "
+"localization: %(error)s"
+msgstr ""
+"El impuesto %(tax)s de %(company)s no se puede actualizar a la localización "
+"venezolana: %(error)s"
+
+#. module: l10n_ve_dmp
+#. odoo-python
+#: code:addons/l10n_ve_dmp/hooks.py:0
+msgid ""
+"The tax %(tax)s cannot move to the tax group %(group)s of its IVA classification: %(error)s\n"
+"Close the Point of Sale sessions that use it and run the update again."
+msgstr ""
+"El impuesto %(tax)s no puede pasar al grupo de impuestos %(group)s de su clasificación de IVA: %(error)s\n"
+"Cierre las sesiones del Punto de Venta que lo usan y vuelva a ejecutar la actualización."

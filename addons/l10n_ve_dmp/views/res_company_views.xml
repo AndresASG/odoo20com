@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Localization settings of each company: withholding agent, receipts, journals, accounts and legal
+         representative. A branch without a journal or an account uses the one of its parent company.
+         Only for the companies with the Venezuelan Fiscal Localization package (l10n_ve_dmp_enabled): the companies
+         are all set up from this form, so the company shown decides, not the company in use. -->
+    <record id="view_company_form_l10n_ve" model="ir.ui.view">
+        <field name="name">res.company.form.l10n_ve_dmp</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='general_info']" position="after">
+                <page string="Venezuelan Localization" name="l10n_ve" invisible="not l10n_ve_dmp_enabled">
+                    <field name="l10n_ve_dmp_enabled" invisible="1"/>
+                    <group>
+                        <group string="Withholding Agent">
+                            <field name="l10n_ve_wh_iva_agent" readonly="parent_id"/>
+                            <field name="l10n_ve_islr_agent" readonly="parent_id"/>
+                            <field name="aplicar_retencion_municipal"/>
+                            <field name="aplicar_sobre" invisible="not aplicar_retencion_municipal"/>
+                        </group>
+                        <group string="Withholding Receipts">
+                            <field name="retention_currency_id" required="1" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="retention_auto_iva"/>
+                            <field name="retention_auto_islr"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Recordatorio">
+                            <field name="retention_reminder"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="IVA">
+                            <field name="journal_vat_purchase_id" string="Purchase journal" options="{'no_create': True}"/>
+                            <field name="journal_vat_sale_id" string="Sales journal" options="{'no_create': True}"/>
+                            <field name="account_vat_purchase_id" string="Purchase account" options="{'no_create': True}"/>
+                            <field name="account_vat_sale_id" string="Sales account" options="{'no_create': True}"/>
+                        </group>
+                        <group string="ISLR">
+                            <field name="journal_islr_purchase_id" string="Purchase journal" options="{'no_create': True}"/>
+                            <field name="journal_islr_sale_id" string="Sales journal" options="{'no_create': True}"/>
+                            <field name="account_islr_purchase_id" string="Purchase account" options="{'no_create': True}"/>
+                            <field name="account_islr_sale_id" string="Sales account" options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Municipal">
+                            <field name="journal_muni_purchase_id" string="Purchase journal" options="{'no_create': True}"/>
+                            <field name="journal_muni_sale_id" string="Sales journal" options="{'no_create': True}"/>
+                            <field name="account_muni_purchase_id" string="Purchase account" options="{'no_create': True}"/>
+                            <field name="account_muni_sale_id" string="Sales account" options="{'no_create': True}"/>
+                        </group>
+                        <group string="Legal representative">
+                            <field name="representante_legal"/>
+                            <field name="representante_cedula"/>
+                            <field name="firma_representante" widget="signature"/>
+                        </group>
+                    </group>
+                    <div class="text-muted" invisible="not parent_id">The branch is a withholding agent as its root company, whose RIF it shares. Without journals, accounts or a legal representative of its own, it uses those of its parent company.</div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

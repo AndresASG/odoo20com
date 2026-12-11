@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Reminders of the draft withholding receipts (Recordatorio of each company): the 15th and the last day -->
+        <record id="ir_cron_account_retention_reminder" model="ir.cron">
+            <field name="name">Recordatorio de comprobantes de retención en borrador</field>
+            <field name="model_id" ref="model_account_retention"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_send_reminders()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="active" eval="True"/>
+        </record>
+    </data>
+</odoo>

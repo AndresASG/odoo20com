@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Delivery of the withholding receipt to the vendor (Providencia SNAT/2025/000054, art. 16) -->
+        <record id="mail_template_account_retention" model="mail.template">
+            <field name="name">Comprobante de retención: envío</field>
+            <field name="model_id" ref="l10n_ve_dmp.model_account_retention"/>
+            <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+            <field name="partner_to">{{ object.partner_id.id }}</field>
+            <field name="subject">{{ object.company_id.name }}: comprobante de retención {{ object.type_retention.upper() }} N° {{ object.name }}</field>
+            <field name="description">Enviado al proveedor con el comprobante de retención adjunto</field>
+            <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+        Estimado(a) <t t-out="object.partner_id.name or ''">Proveedor</t>,
+        <br/><br/>
+        Adjunto encontrará el comprobante de retención de
+        <t t-out="object.type_retention.upper() or ''">IVA</t>
+        N° <span style="font-weight:bold;" t-out="object.name or ''">20261000000001</span>
+        de fecha <t t-out="format_date(object.date_emision) or ''">01/10/2026</t>,
+        practicado por <t t-out="object.company_id.name or ''">Mi Compañía</t>.
+        <br/><br/>
+        Saludos cordiales,
+        <t t-if="not is_html_empty(user.signature)">
+            <br/><br/>
+            <div>--<br/><t t-out="user.signature or ''">Mitchell Admin</t></div>
+        </t>
+    </p>
+</div>
+            </field>
+            <field name="report_template_ids" eval="[(4, ref('l10n_ve_dmp.action_report_account_retention'))]"/>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <!-- Reminder to the vendor of a draft receipt (Recordatorio of the company): no receipt attached yet -->
+        <record id="mail_template_account_retention_reminder" model="mail.template">
+            <field name="name">Comprobante de retención: recordatorio</field>
+            <field name="model_id" ref="l10n_ve_dmp.model_account_retention"/>
+            <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+            <field name="partner_to">{{ object.partner_id.id }}</field>
+            <field name="subject">{{ object.company_id.name }}: recordatorio de comprobante de retención {{ object.type_retention.upper() }}</field>
+            <field name="description">Recordatorio al contacto de un comprobante de retención en borrador</field>
+            <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+        Estimado(a) <t t-out="object.partner_id.name or ''">Proveedor</t>,
+        <br/><br/>
+        Le recordamos que el comprobante de retención de
+        <t t-out="object.type_retention.upper() or ''">IVA</t>
+        correspondiente a la(s) factura(s)
+        <span style="font-weight:bold;" t-out="', '.join(object.invoices_ids.mapped('name')) or ''">FAC-0001</span>
+        de <t t-out="object.company_id.name or ''">Mi Compañía</t> se encuentra pendiente de emisión.
+        <br/><br/>
+        Saludos cordiales.
+    </p>
+</div>
+            </field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+    </data>
+</odoo>
